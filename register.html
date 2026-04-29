@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Magrehistro - Barangay Piti piw piw wiw wiw</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            font-size: clamp(16px, 4vw, 18px);
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 50%, #40916c 100%);
+            margin: 0;
+            padding: clamp(20px, 5vw, 40px);
+            min-height: 100vh;
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .back-link {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: clamp(16px, 4vw, 18px);
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: clamp(25px, 5vw, 35px);
+            font-size: clamp(24px, 5.5vw, 30px);
+            word-wrap: break-word;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: clamp(30px, 6vw, 40px);
+            border-radius: 24px;
+            box-shadow: 
+                0 25px 70px rgba(0,0,0,0.2),
+                0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: #1b4332;
+            margin-bottom: clamp(25px, 5vw, 30px);
+            text-align: center;
+            font-size: clamp(22px, 5vw, 26px);
+            font-weight: 700;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e2c;
+            font-size: clamp(14px, 3.5vw, 16px);
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        input[type="email"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: clamp(14px, 3.5vw, 16px);
+            font-size: clamp(16px, 4vw, 18px);
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: clamp(18px, 4vw, 22px);
+            box-sizing: border-box;
+            min-height: 52px;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            font-family: inherit;
+        }
+
+        select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2340916c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 20px;
+            padding-right: 40px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #40916c;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.1);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            font-size: clamp(14px, 3.5vw, 16px);
+            margin-bottom: clamp(20px, 4vw, 25px);
+            cursor: pointer;
+            min-height: 44px;
+            color: #555;
+        }
+
+        .checkbox-label input {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+            min-width: 24px;
+            min-height: 24px;
+            accent-color: #40916c;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: clamp(18px, 4.5vw, 20px);
+            font-size: clamp(18px, 4.5vw, 20px);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            color: white;
+            min-height: 56px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            box-shadow: 0 6px 25px rgba(45, 106, 79, 0.4);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .requirements {
+            background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+            padding: clamp(20px, 4vw, 25px);
+            border-radius: 12px;
+            margin-bottom: clamp(20px, 4vw, 25px);
+            font-size: clamp(14px, 3.5vw, 16px);
+            color: #555;
+            border-left: 4px solid #40916c;
+        }
+
+        .requirements strong {
+            color: #1b4332;
+            font-weight: 700;
+        }
+
+        .requirements ul {
+            margin: 12px 0 0 20px;
+            padding-left: 0;
+        }
+
+        .requirements li {
+            margin-bottom: 10px;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: clamp(20px, 4vw, 25px);
+        }
+
+        .links a {
+            color: white;
+            text-decoration: none;
+            font-size: clamp(16px, 4vw, 18px);
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 600;
+            background: rgba(255,255,255,0.15);
+            padding: 12px 24px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .links a:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: clamp(14px, 3.5vw, 16px);
+            margin-top: clamp(25px, 5vw, 30px);
+            padding: 20px 0;
+        }
+
+        hr {
+            margin: clamp(20px, 4vw, 25px) 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ddd, transparent);
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                border-radius: 20px;
+                padding: 25px;
+            }
+
+            input, button, select {
+                font-size: 16px;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: slideIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Bumalik sa Home</a>
+
+    <h1>👴👵 Barangay Piti piw piw wiw wiw</h1>
+
+    <div class="card">
+        <h2>✨ Gumawa ng Bagong Account</h2>
+
+        <form onsubmit="return handleRegister(event)">
+            <label for="newUser">Username (Simpleng pangalan)</label>
+            <input type="text" id="newUser" placeholder="Halimbawa: juan delacruz" required autocomplete="username">
+
+            <label for="newPass">Password (Hindi dapat bababa sa 6 letra)</label>
+            <input type="password" id="newPass" placeholder="Password" required autocomplete="new-password">
+
+            <label for="confirmPass">Ulitin ang Password</label>
+            <input type="password" id="confirmPass" placeholder="Ulitin ang password" required autocomplete="new-password">
+
+            <label class="checkbox-label">
+                <input type="checkbox" onclick="togglePasswords()">
+                👁️ Ipakita ang Password
+            </label>
+
+            <hr>
+
+            <label for="fullName">Buong Pangalan</label>
+            <input type="text" id="fullName" placeholder="Halimbawa: Juan Dela Cruz" required autocomplete="name">
+
+            <label for="age">Edad (Dapat 60 pataas)</label>
+            <input type="number" id="age" placeholder="Halimbawa: 65" min="60" required inputmode="numeric">
+
+            <label for="birthdate">Petsa ng Kapanganakan (Birthdate)</label>
+            <input type="date" id="birthdate" required>
+
+            <label for="sex">Kasarian (Sex)</label>
+            <select id="sex" required>
+                <option value="MALE" selected>Male</option>
+                <option value="FEMALE">Female</option>
+            </select>
+
+            <label for="bloodtype">Dugo (Blood Type)</label>
+            <select id="bloodtype" required>
+                <option value="O+" selected>O+</option>
+                <option value="A+">A+</option>
+                <option value="B+">B+</option>
+                <option value="AB+">AB+</option>
+                <option value="O-">O-</option>
+                <option value="A-">A-</option>
+                <option value="B-">B-</option>
+                <option value="AB-">AB-</option>
+            </select>
+
+            <label for="nationality">Nasyonalidad (Nationality)</label>
+            <input type="text" id="nationality" placeholder="Halimbawa: FILIPINO" required>
+
+            <label for="address">Tirahan</label>
+            <input type="text" id="address" placeholder="Halimbawa: Piti piw piw wiw wiw, Maynila" required autocomplete="street-address">
+
+            <label for="seniorId">Senior Citizen ID Number (OSCA ID)</label>
+            <input type="text" id="seniorId" placeholder="Halimbawa: OSCA-2026-12345" required>
+
+            <label for="email">Email Address (Para sa recovery)</label>
+            <input type="email" id="email" placeholder="Halimbawa: juan@gmail.com" required autocomplete="email">
+
+            <button type="submit">✨ Gumawa ng Account</button>
+        </form>
+
+        <div class="requirements">
+            <strong>📋 Mga Kailangan:</strong>
+            <ul>
+                <li>Dapat 60 taong gulang pataas</li>
+                <li>May valid na Senior Citizen ID (OSCA)</li>
+                <li>Nakatira sa Barangay Piti piw piw wiw wiw</li>
+                <li>May valid na email address</li>
+            </ul>
+        </div>
+
+        <div class="links">
+            <a href="login.html">🔐 May account na? Mag-login dito</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Barangay Piti piw piw wiw wiw</p>
+        <p>Captain: Aguilar, Rayver D.C.</p>
+    </footer>
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

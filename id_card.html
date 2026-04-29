@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Citizen ID - Download</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --id-blue: #1a237e;
+            --id-blue-light: #283593;
+            --id-gold: #fcd116;
+            --id-red: #c62828;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--id-blue) 0%, var(--id-blue-light) 50%, #3949ab 100%);
+            min-height: 100vh;
+        }
+
+        /* ID Card Container */
+        .id-card-container {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+        }
+
+        .id-card {
+            width: 540px;
+            height: 340px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border: 1px solid #ced4da;
+        }
+
+        /* Guilloche Background */
+        .guilloche-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.08;
+            background-image: 
+                repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 8px, var(--id-blue) 8px, var(--id-blue) 9px),
+                repeating-radial-gradient(circle at 0% 0%, transparent 0, transparent 12px, var(--id-red) 12px, var(--id-red) 13px),
+                repeating-radial-gradient(circle at 100% 100%, transparent 0, transparent 15px, #2e7d32 15px, #2e7d32 16px);
+            background-size: 60px 60px, 80px 80px, 100px 100px;
+        }
+
+        /* Header */
+        .id-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-text {
+            text-align: center;
+            flex: 1;
+            padding: 0 15px;
+        }
+
+        .header-text .line1 {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--id-blue);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .header-text .line2 {
+            font-size: 9px;
+            font-weight: 600;
+            color: #5c6bc0;
+            letter-spacing: 0.5px;
+        }
+
+        .header-text .line3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--id-blue);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Seals */
+        .seal {
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+        }
+
+        .seal svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+        }
+
+        /* Body */
+        .id-body {
+            display: flex;
+            padding: 8px 20px 15px;
+            gap: 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Photo */
+        .photo-frame {
+            width: 130px;
+            height: 155px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 2px solid #90caf9;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .photo-frame:hover {
+            border-color: var(--id-blue);
+            box-shadow: 0 0 10px rgba(26, 35, 126, 0.3);
+        }
+
+        .photo-frame.has-image {
+            background: white;
+            border-color: var(--id-blue);
+        }
+
+        .photo-frame.has-image .photo-placeholder {
+            display: none;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: none;
+        }
+
+        .photo-frame.has-image img {
+            display: block;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            color: #64b5f6;
+            pointer-events: none;
+        }
+
+        .photo-placeholder .camera-icon {
+            font-size: 36px;
+        }
+
+        .photo-placeholder .photo-text {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .photo-placeholder .photo-size {
+            font-size: 9px;
+            opacity: 0.7;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 35, 126, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .photo-frame:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        /* Info Fields */
+        .info-section {
+            flex: 1;
+            padding-top: 5px;
+        }
+
+        .info-label {
+            font-size: 8px;
+            color: #5c6bc0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            line-height: 1.3;
+            margin-bottom: 1px;
+        }
+
+        .info-label .english {
+            color: #7986cb;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 13px;
+            color: var(--id-blue);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .info-value.small {
+            font-size: 11px;
+        }
+
+        /* QR Code */
+        .qr-section {
+            width: 110px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 5px;
+        }
+
+        .qr-code {
+            width: 95px;
+            height: 95px;
+            background: white;
+            border: 2px solid var(--id-blue);
+            border-radius: 4px;
+            padding: 5px;
+            position: relative;
+        }
+
+        .qr-placeholder {
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, #000 25%, transparent 25%),
+                linear-gradient(-45deg, #000 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #000 75%),
+                linear-gradient(-45deg, transparent 75%, #000 75%);
+            background-size: 10px 10px;
+            background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+            opacity: 0.8;
+        }
+
+        .qr-center-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-center-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .qr-label {
+            font-size: 8px;
+            color: #666;
+            text-align: center;
+            margin-top: 6px;
+            line-height: 1.3;
+        }
+
+        .qr-id-number {
+            font-size: 10px;
+            color: var(--id-blue);
+            font-weight: 700;
+            font-family: monospace;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        /* FAC-SIMILE */
+        .facsimile {
+            position: absolute;
+            bottom: 60px;
+            right: 30px;
+            background: rgba(198, 40, 40, 0.85);
+            color: white;
+            padding: 6px 14px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transform: rotate(-12deg);
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        /* Footer */
+        .id-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, var(--id-blue) 0%, var(--id-blue-light) 50%, var(--id-blue) 100%);
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .id-footer .footer-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .id-footer .footer-id {
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        /* Signature */
+        .signature-line {
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .signature-line .line {
+            border-bottom: 1px solid #333;
+            width: 100%;
+            height: 20px;
+        }
+
+        .signature-line .label {
+            font-size: 8px;
+            color: #666;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Corner Decorations */
+        .corner-decor {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .corner-decor.top-left {
+            top: 60px;
+            left: 10px;
+            border-top: 3px solid var(--id-blue);
+            border-left: 3px solid var(--id-blue);
+        }
+
+        .corner-decor.bottom-right {
+            bottom: 40px;
+            right: 10px;
+            border-bottom: 3px solid var(--id-blue);
+            border-right: 3px solid var(--id-blue);
+        }
+
+        /* Upload Controls */
+        .upload-controls {      
+            background: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px dashed var(--id-blue);
+        }
+
+        .upload-area {
+            border: 2px dashed #90caf9;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--id-blue);
+            background: #e3f2fd;
+        }
+
+        .upload-area .upload-icon {
+            font-size: 40px;
+            color: var(--id-blue);
+            margin-bottom: 10px;
+        }
+
+        .upload-area .upload-text {
+            font-size: 14px;
+            color: var(--id-blue);
+            font-weight: 600;
+        }
+
+        .upload-area .upload-hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .photo-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            justify-content: center;
+        }
+
+        .photo-actions .btn {
+            font-size: 12px;
+            padding: 6px 12px;
+        }
+
+        /* Print */
+        @media print {
+            body { background: white !important; }
+            .no-print { display: none !important; }
+            .id-card-container { box-shadow: none; border-radius: 0; padding: 0 !important; }
+            .id-card { box-shadow: none; border: 1px solid #333; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .id-card { transform: scale(0.7); transform-origin: top center; }
+            .id-card-container { overflow-x: auto; }
+        }
+    </style>
+
+</head>
+<body class="d-flex align-items-center justify-content-center min-vh-100 p-3">
+
+<div class="container" style="max-width: 700px;">
+    <h1 class="text-center text-white fw-bold mb-4 fs-4 no-print" style="text-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+        🪪 Senior Citizen ID Card
+    </h1>
+
+    <div class="id-card-container p-4 mb-4">
+        <div class="id-card mx-auto" id="idCard">
+            <!-- Background -->
+            <div class="guilloche-bg"></div>
+            <div class="corner-decor top-left"></div>
+            <div class="corner-decor bottom-right"></div>
+
+            <!-- Header -->
+            <div class="id-header">
+                <!-- Coat of Arms -->
+                <div class="seal">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 5 L90 20 L90 50 C90 75 50 95 50 95 C50 95 10 75 10 50 L10 20 Z" fill="#0038a8" stroke="#fcd116" stroke-width="2"/>
+                        <circle cx="50" cy="35" r="12" fill="#fcd116"/>
+                        <g fill="#fcd116">
+                            <rect x="48" y="15" width="4" height="8"/><rect x="48" y="47" width="4" height="8"/>
+                            <rect x="30" y="33" width="8" height="4"/><rect x="62" y="33" width="8" height="4"/>
+                            <rect x="34" y="21" width="4" height="4" transform="rotate(45 36 23)"/>
+                            <rect x="62" y="21" width="4" height="4" transform="rotate(-45 64 23)"/>
+                            <rect x="34" y="45" width="4" height="4" transform="rotate(-45 36 47)"/>
+                            <rect x="62" y="45" width="4" height="4" transform="rotate(45 64 47)"/>
+                        </g>
+                        <polygon points="25,55 27,60 32,60 28,63 30,68 25,65 20,68 22,63 18,60 23,60" fill="#fcd116"/>
+                        <polygon points="50,55 52,60 57,60 53,63 55,68 50,65 45,68 47,63 43,60 48,60" fill="#fcd116"/>
+                        <polygon points="75,55 77,60 82,60 78,63 80,68 75,65 70,68 72,63 68,60 73,60" fill="#fcd116"/>
+                        <ellipse cx="35" cy="72" rx="12" ry="8" fill="#8b4513"/>
+                        <ellipse cx="65" cy="72" rx="12" ry="8" fill="#c0c0c0"/>
+                        <rect x="25" y="82" width="50" height="8" rx="4" fill="#fcd116"/>
+                    </svg>
+                </div>
+
+                <div class="header-text">
+                    <div class="line1">Republic of the Philippines</div>
+                    <div class="line2">National Commission of Senior Citizens</div>
+                    <div class="line3">Senior Citizen ID</div>
+                </div>
+
+                <!-- NCSC Seal -->
+                <div class="seal">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="48" fill="none" stroke="#1a237e" stroke-width="3"/>
+                        <circle cx="50" cy="50" r="44" fill="none" stroke="#c62828" stroke-width="1"/>
+                        <circle cx="50" cy="50" r="35" fill="white" stroke="#1a237e" stroke-width="1"/>
+                        <path d="M50 25 C35 10, 15 25, 15 40 C15 55, 50 75, 50 75 C50 75, 85 55, 85 40 C85 25, 65 10, 50 25" fill="#c62828"/>
+                        <path d="M30 45 Q35 40, 40 45 Q45 50, 50 45" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M70 45 Q65 40, 60 45 Q55 50, 50 45" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <path id="ta" d="M15 50 A35 35 0 0 1 85 50" fill="none"/>
+                        <text font-size="7" fill="#1a237e" font-weight="700"><textPath href="#ta" startOffset="50%" text-anchor="middle">NATIONAL COMMISSION</textPath></text>
+                        <path id="ba" d="M15 50 A35 35 0 0 0 85 50" fill="none"/>
+                        <text font-size="7" fill="#1a237e" font-weight="700"><textPath href="#ba" startOffset="50%" text-anchor="middle">OF SENIOR CITIZENS</textPath></text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="id-body">
+                <!-- Photo -->
+                <div style="width: 130px; flex-shrink: 0;">
+                    <div class="photo-frame" id="photoFrame" onclick="if(!document.getElementById('photoFrame').classList.contains('has-image')) document.getElementById('photoInput').click()">
+                        <img id="idPhoto" src="" alt="ID Photo">
+                        <div class="photo-placeholder">
+                            <div class="camera-icon">📷</div>
+                            <div class="photo-text">PHOTO</div>
+                            <div class="photo-size">1x1 or 2x2</div>
+                        </div>
+                        <div class="photo-overlay">
+                            Click to<br>Change Photo
+                        </div>
+                    </div>
+                    <div class="signature-line">
+                        <div class="line"></div>
+                        <div class="label">Signature</div>
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="info-section">
+
+                    <div class="info-label">Pa ngalan / <span class="english">Full Name</span></div>
+                    <div class="info-value" id="idGivenName">JUAN</div>
+
+                    <div class="info-label">Petsa ng Kapanganakan / <span class="english">Date of Birth</span></div>
+                    <div class="info-value" id="idBirthDate">01 JAN 1955</div>
+
+                    <div class="d-flex gap-4">
+                        <div class="flex-fill">
+                            <div class="info-label">Kasarian / <span class="english">Sex</span></div>
+                            <div class="info-value small" id="idSex">MALE</div>
+                        </div>
+                        <div class="flex-fill">
+                            <div class="info-label">Blood Type</div>
+                            <div class="info-value small" id="idBloodType">O+</div>
+                        </div>
+                    </div>
+
+                    <div class="info-label">Nasyonalidad / <span class="english">Nationality</span></div>
+                    <div class="info-value small" id="idNationality">FILIPINO</div>
+
+                    <div class="info-label">Address</div>
+                    <div class="info-value small" id="idAddress" style="font-size: 10px; line-height: 1.4;">
+                        123 MAIN ST, BRGY PITI PIW,<br>MANILA CITY, METRO MANILA
+                    </div>
+                </div>
+
+                <!-- QR -->
+                <div class="qr-section">
+                    <div class="qr-code">
+                        <div class="qr-placeholder"></div>
+                        <div class="qr-center-icon">
+                            <svg viewBox="0 0 24 24" fill="#c62828">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="qr-label">Scan for<br>Verification</div>
+                    <div class="qr-id-number" id="idQrNumber">SC982750128</div>
+                </div>
+            </div>
+
+            <!-- FAC-SIMILE -->
+            <div class="facsimile">FAC-RAYVER</div>
+
+            <!-- Footer -->
+            <div class="id-footer">
+                <div class="footer-text">This card is non-transferable and remains the property of the issuing office.</div>
+                <div class="footer-id" id="idFooterNumber">ID NO: SC982750128</div>
+            </div>
+        </div>
+
+        <!-- Photo Upload Controls -->
+        <h5 class="text-center mb-3 fw-bold" style="color: var(--id-blue);">
+            📸 Upload ID Photo
+        </h5>
+        <div class="upload-area" id="uploadArea" onclick="document.getElementById('photoInput').click()">
+            <div class="upload-icon">📁</div>
+            <div class="upload-text" id="uploadText">Click to Upload Photo</div>
+            <div class="upload-hint" id="uploadHint">or drag & drop here<br>Accepted: JPG, PNG, JPEG (Max 5MB)</div>
+        </div>
+        <input type="file" id="photoInput" class="file-input" accept="image/jpeg,image/jpg,image/png" onchange="handlePhotoUpload(this)">
+
+        <div class="photo-actions" id="photoActions">
+            <button class="btn btn-outline-danger btn-sm" onclick="removePhoto()">
+                🗑️ Remove Photo
+            </button>
+            <button class="btn btn-outline-primary btn-sm" onclick="document.getElementById('photoInput').click()">
+                🔄 Change Photo
+            </button>
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="d-flex gap-3 justify-content-center flex-wrap no-print">
+        <button class="btn btn-success btn-lg fw-bold px-4" onclick="printIdCard()">
+            🖨️ Print ID Card
+        </button>
+        <button class="btn btn-primary btn-lg fw-bold px-4" onclick="downloadIdCard()">
+            💾 Download as Image
+        </button>
+        <a href="profile.html" class="btn btn-outline-light btn-lg fw-bold px-4">
+            ← Back to Profile
+        </a>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- html2canvas -->
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

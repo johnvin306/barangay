@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Mga Serbisyo - Barangay Piti piw piw wiw wiw</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            font-size: clamp(16px, 4vw, 18px);
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4f0 0%, #e8f5e9 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+            color: #2c3e2c;
+        }
+        
+        /* ========== HEADER ========== */
+        .header {
+            background: rgba(27, 67, 50, 0.95);
+            color: white;
+            padding: clamp(30px, 6vw, 50px) clamp(20px, 5vw, 40px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: clamp(12px, 3vw, 14px);
+            font-weight: 500;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: clamp(28px, 6vw, 42px);
+            word-wrap: break-word;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+        
+        .header p {
+            margin: 16px 0 0 0;
+            font-size: clamp(16px, 3.5vw, 19px);
+            opacity: 0.92;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        .header-wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            line-height: 0;
+        }
+        
+        .header-wave svg {
+            display: block;
+            width: 100%;
+            height: 60px;
+        }
+        /* ========== NAVIGATION ========== */
+        .nav-container {
+            position: sticky;
+            top: 0px;
+            z-index: 1000;
+            background: rgba(27, 67, 50, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-radius: 100px;
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: block;
+            background: linear-gradient(145deg, #2d5016, #1b4332);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            font-size: 18px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-toggle::before {
+            content: "☰ ";
+            font-weight: bold;
+        }
+        
+        .menu-toggle.active::before {
+            content: "✕ ";
+        }
+        
+        .menu-toggle:active {
+            transform: scale(0.98);
+        }
+        
+        /* Main Menu */
+        .menu {
+            display: none;
+            flex-direction: column;
+            background: linear-gradient(145deg, #2d5016, #1b4332);
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .menu.active {
+            display: flex;
+            max-height: 500px;
+        }
+        
+        .menu li {
+            width: 100%;
+        }
+        
+        .menu a, .menu span {
+            color: white;
+            text-decoration: none;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 16px;
+            min-height: 48px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .menu a:hover, .menu a:active {
+            background: rgba(255,255,255,0.15);
+            padding-left: 28px;
+        }
+        
+        /* User Display */
+        #userDisplay {
+            display: none;
+            background: rgba(255,255,255,0.1);
+            font-weight: 600;
+        }
+        
+        #userDisplay.visible {
+            display: flex;
+        }
+        
+        /* Desktop Menu */
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+            
+            .menu {
+                display: flex !important;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                flex-wrap: wrap;
+                padding: 8px;
+                gap: 6px;
+                max-height: none;
+                background: transparent;
+            }
+            
+            .menu li {
+                width: auto;
+            }
+            
+            .menu a, .menu span {
+                border-radius: 25px;
+                border-bottom: none;
+                padding: 10px 18px;
+                background: rgba(255,255,255,0.1);
+            }
+            
+            .menu a:hover {
+                background: rgba(255,255,255,0.2);
+                transform: translateY(-2px);
+                padding-left: 18px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+            
+            #userDisplay {
+                border-radius: 20px;
+                border: 1px solid rgba(255,255,255,0.2);
+                order: 99;
+            }
+            
+            #userDisplay.visible {
+                display: inline-flex;
+            }
+        }
+        
+        .main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: clamp(15px, 4vw, 25px);
+        }
+        
+        .page-title {
+            text-align: center;
+            color: #1b4332;
+            font-size: clamp(28px, 6.5vw, 36px);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        /* Service Cards - Modern design */
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(20px, 4vw, 25px);
+            margin-bottom: 30px;
+        }
+        
+        @media (min-width: 640px) {
+            .service-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (min-width: 900px) {
+            .service-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        
+        .service-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 20px;
+            padding: clamp(25px, 5vw, 30px);
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.08),
+                0 2px 8px rgba(0,0,0,0.04);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.12),
+                0 8px 20px rgba(0,0,0,0.08);
+        }
+        
+        .service-icon {
+            font-size: clamp(50px, 10vw, 60px);
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .service-card h3 {
+            color: #1b4332;
+            margin: 0 0 15px 0;
+            font-size: clamp(20px, 5vw, 24px);
+            font-weight: 700;
+        }
+        
+        .service-card p {
+            color: #555;
+            margin-bottom: 18px;
+            font-size: clamp(15px, 3.8vw, 16px);
+            line-height: 1.5;
+        }
+        
+        .service-list {
+            text-align: left;
+            margin: 18px 0;
+            padding-left: 25px;
+            font-size: clamp(14px, 3.5vw, 15px);
+            color: #666;
+        }
+        
+        .service-list li {
+            margin-bottom: 10px;
+        }
+        
+        .btn-request {
+            display: inline-block;
+            padding: clamp(14px, 3.5vw, 14px) clamp(25px, 5vw, 30px);
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: clamp(16px, 4vw, 18px);
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 52px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-request::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-request:hover::before {
+            left: 100%;
+        }
+        
+        .btn-request:hover {
+            box-shadow: 0 6px 20px rgba(45, 106, 79, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-request:active {
+            transform: scale(0.98);
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: none;
+            border-left: 5px solid #2196F3;
+            padding: clamp(20px, 5vw, 25px);
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(33, 150, 243, 0.15);
+        }
+        
+        .info-box h3 {
+            color: #1565c0;
+            margin-top: 0;
+            font-size: clamp(20px, 5vw, 24px);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .info-box p {
+            margin: 10px 0;
+            font-size: clamp(15px, 3.8vw, 16px);
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        /* Steps - Modern timeline design */
+        .steps-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 20px;
+            padding: clamp(25px, 5vw, 35px);
+            margin-bottom: 30px;
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.08),
+                0 2px 8px rgba(0,0,0,0.04);
+        }
+        
+        .steps-box h3 {
+            color: #856404;
+            margin-top: 0;
+            text-align: center;
+            font-size: clamp(22px, 5.5vw, 26px);
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 20px;
+            padding: clamp(15px, 4vw, 18px);
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border-radius: 15px;
+            transition: transform 0.2s ease;
+        }
+        
+        .step:hover {
+            transform: translateX(5px);
+        }
+        
+        .step-number {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(45, 106, 79, 0.3);
+        }
+        
+        .step div {
+            font-size: clamp(15px, 3.8vw, 16px);
+            padding-top: 10px;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        /* ========== FOOTER ========== */
+        .footer {
+            background: linear-gradient(135deg, #1b4332 0%, #2d5016 100%);
+            color: white;
+            text-align: center;
+            padding: clamp(30px, 6vw, 40px) clamp(20px, 4vw, 40px);
+            margin-top: 40px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .footer-header {
+            margin-bottom: 25px;
+        }
+        
+        .footer h2 {
+            margin: 0 0 10px 0;
+            font-size: clamp(20px, 5vw, 26px);
+            font-weight: 700;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+            font-size: clamp(14px, 3.5vw, 16px);
+            opacity: 0.9;
+        }
+        
+        .footer-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+            margin: 25px auto;
+            max-width: 200px;
+        }
+        
+        .footer-menu {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            border-radius: 30px;
+            margin: 20px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 600px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .footer-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: clamp(13px, 3.3vw, 14px);
+            min-height: 40px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .footer-menu a:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .box, .news, .info {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @media (max-width: 480px) {
+            .footer { border-radius: 20px 20px 0 0; }
+            .footer-menu { border-radius: 20px; padding: 10px; }
+            .box { border-radius: 16px; padding: 20px; }
+        }
+        
+        .menu2 {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            text-align: center;
+            border-radius: 30px;
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .menu2 a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: clamp(13px, 3.3vw, 14px);
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .menu2 a:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 480px) {
+            .menu2 {
+                border-radius: 20px;
+                padding: 10px;
+            }
+            
+            .menu2 a {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+            
+            .service-card {
+                border-radius: 16px;
+                padding: 20px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .service-card, .info-box, .steps-box {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleMenu()" id="menuToggle">Menu</button>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="header-badge">
+                <span>🏛️</span> Barangay Senior Citizens Information System
+            </div>
+            <h1>Barangay Piti piw piw wiw wiw</h1>
+            <p>Your gateway to senior citizen services and support</p>
+        </div>
+        <div class="header-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path fill="#f0fdf4" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+            </svg>
+        </div>
+    </header>
+    <nav class="nav-container">
+        <button class="menu-toggle" onclick="toggleMenu()" id="menuToggle">Menu</button>
+        <ul class="menu" id="mainMenu">
+            <li><a href="index.html">🏠 HOME</a></li>
+            <li><a href="services.html">📋 MGA SERBISYO</a></li>
+            <li><a href="benefits.html">🎁 BENEPISYO</a></li>
+            <li><a href="announcements.html">📢 BALITA</a></li>
+            <li><a href="status.html" onclick="return checkLogin(event)">📊 STATUS</a></li>
+            <li><a href="request.html" onclick="return checkLogin(event)">📝 REQUEST</a></li>
+            
+            <!-- USER DISPLAY (visible when logged in) -->
+            <li id="userDisplay">
+                <span>👤 <a id="navUserName" href="profile.html"></a></span>
+            </li>
+            
+            <!-- LOGIN BUTTON (visible when NOT logged in) -->
+            <li><a href="login.html" id="btnLogin">🔐 LOGIN</a></li>
+            
+            <!-- LOGOUT BUTTON (visible when logged in) -->
+            <li><a href="#" onclick="logout()" id="btnLogout" style="display:none;">🚪 LOGOUT</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main -->
+    <div class="main">
+        
+        <h1 class="page-title">📋 Mga Serbisyo Para Sa Senior Citizens</h1>
+        
+        <!-- Info Box -->
+        <div class="info-box">
+            <h3>ℹ️ Paano Mag-Request ng Serbisyo</h3>
+            <p>1. Pindutin ang <strong>"Mag-Request"</strong> button sa serbisyong gusto ninyo<br>
+               2. Mag-login kung hindi pa naka-login<br>
+               3. Fill-up ang form at i-submit<br>
+               4. Hintayin ang confirmation at i-check ang status</p>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="service-grid">
+            
+            <div class="service-card">
+                <div class="service-icon">💊</div>
+                <h3>Tulong Medikal</h3>
+                <p>Libreng medical services para sa mga senior citizens</p>
+                <ul class="service-list">
+                    <li>Libreng check-up</li>
+                    <li>Libreng gamot</li>
+                    <li>Laboratory test</li>
+                    <li>Dental services</li>
+                </ul>
+                <button class="btn-request" onclick="requestService('medical')">MAG-REQUEST</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💰</div>
+                <h3>Tulong Pinansyal</h3>
+                <p>Financial assistance programs</p>
+                <ul class="service-list">
+                    <li>Social Pension (₱500/buwan)</li>
+                    <li>Burial assistance</li>
+                    <li>Emergency cash aid</li>
+                    <li>Utility bill assistance</li>
+                </ul>
+                <button class="btn-request" onclick="requestService('financial')">MAG-REQUEST</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🚌</div>
+                <h3>Transportasyon</h3>
+                <p>Libreng sakay papuntang health center o hospital</p>
+                <ul class="service-list">
+                    <li>Medical appointment</li>
+                    <li>Barangay activities</li>
+                    <li>Grocery shopping</li>
+                    <li>Emergency transport</li>
+                </ul>
+                <button class="btn-request" onclick="requestService('transport')">MAG-REQUEST</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🍱</div>
+                <h3>Tulong Pagkain</h3>
+                <p>Food assistance programs</p>
+                <ul class="service-list">
+                    <li>Food packs</li>
+                    <li>Hot meals</li>
+                    <li>Nutritional supplements</li>
+                    <li>Special dietary needs</li>
+                </ul>
+                <button class="btn-request" onclick="requestService('food')">MAG-REQUEST</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎓</div>
+                <h3>Edukasyon at Training</h3>
+                <p>Libreng seminars at workshops</p>
+                <ul class="service-list">
+                    <li>Health & wellness seminars</li>
+                    <li>Livelihood training</li>
+                    <li>Computer classes</li>
+                    <li>Arts & crafts</li>
+                </ul>
+                <button class="btn-request" onclick="requestService('education')">MAG-REQUEST</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📄</div>
+                <h3>Proseso ng Dokumento</h3>
+                <p>Assistance sa mga papeles</p>
+                <ul class="service-list">
+                    <li>Senior ID renewal</li>
+                    <li>Certificate of indigency</li>
+                    <li>Business permit</li>
+                    <li>Document authentication</li>
+                </ul>
+                <button class="btn-request" onclick="requestService('document')">MAG-REQUEST</button>
+            </div>
+
+        </div>
+
+        <!-- Steps -->
+        <div class="steps-box">
+            <h3>🔄 Paano Mag-Request (Step-by-Step)</h3>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div><strong>Mag-login</strong> sa inyong account o mag-register kung wala pa</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div><strong>Pumili</strong> ng serbisyong kailangan ninyo sa taas</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div><strong>Fill-up</strong> ang form ng maayos at tama</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div><strong>I-submit</strong> at hintayin ang confirmation</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">5</div>
+                <div><strong>I-check</strong> ang status sa "STATUS" page</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-header">
+            <h2>👴👵 BARANGAY PITI PIW PIW WIW WIW</h2>
+            <p>Senior Citizens Information System</p>
+            <p>Barangay Captain: Aguilar, Rayver D.C.</p>
+        </div>
+        
+        <hr>
+        
+        <div class="footer-menu">
+            <a href="index.html">🏠 HOME</a>
+            <a href="services.html">📋 MGA SERBISYO</a>
+            <a href="benefits.html">🎁 BENEPISYO</a>
+            <a href="announcements.html">📢 BALITA</a>
+            <a href="status.html">📊 STATUS</a>
+            <a href="request.html">📝 REQUEST</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

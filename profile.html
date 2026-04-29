@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile - Barangay Senior Citizens</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-size: clamp(16px, 4vw, 18px);
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4f0 0%, #e8f5e9 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+            color: #2c3e2c;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            background: rgba(27, 67, 50, 0.95);
+            color: white;
+            padding: clamp(30px, 6vw, 50px) clamp(20px, 5vw, 40px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: clamp(12px, 3vw, 14px);
+            font-weight: 500;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: clamp(28px, 6vw, 42px);
+            word-wrap: break-word;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+        
+        .header p {
+            margin: 16px 0 0 0;
+            font-size: clamp(16px, 3.5vw, 19px);
+            opacity: 0.92;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        .header-wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            line-height: 0;
+        }
+        
+        .header-wave svg {
+            display: block;
+            width: 100%;
+            height: 60px;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(27, 67, 50, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-radius: 100px;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: block;
+            background: linear-gradient(145deg, #2d5016, #1b4332);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            font-size: 18px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle::before {
+            content: "☰ ";
+            font-weight: bold;
+        }
+
+        .menu-toggle.active::before {
+            content: "✕ ";
+        }
+
+        .menu-toggle:active {
+            transform: scale(0.98);
+        }
+
+        /* Main Menu */
+        .menu {
+            display: none;
+            flex-direction: column;
+            background: linear-gradient(145deg, #2d5016, #1b4332);
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .menu.active {
+            display: flex;
+            max-height: 500px;
+        }
+
+        .menu li {
+            width: 100%;
+        }
+
+        .menu a, .menu span {
+            color: white;
+            text-decoration: none;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 16px;
+            min-height: 48px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .menu a:hover, .menu a:active {
+            background: rgba(255,255,255,0.15);
+            padding-left: 28px;
+        }
+
+        /* User Display */
+        #userDisplay {
+            display: none;
+            background: rgba(255,255,255,0.1);
+            font-weight: 600;
+        }
+
+        #userDisplay.visible {
+            display: flex;
+        }
+
+        /* Desktop Menu */
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+
+            .menu {
+                display: flex !important;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                flex-wrap: wrap;
+                padding: 8px;
+                gap: 6px;
+                max-height: none;
+                background: transparent;
+            }
+
+            .menu li {
+                width: auto;
+            }
+
+            .menu a, .menu span {
+                border-radius: 25px;
+                border-bottom: none;
+                padding: 10px 18px;
+                background: rgba(255,255,255,0.1);
+            }
+
+            .menu a:hover {
+                background: rgba(255,255,255,0.2);
+                transform: translateY(-2px);
+                padding-left: 18px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+
+            #userDisplay {
+                border-radius: 20px;
+                border: 1px solid rgba(255,255,255,0.2);
+                order: 99;
+            }
+
+            #userDisplay.visible {
+                display: inline-flex;
+            }
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: clamp(20px, 5vw, 30px);
+        }
+
+        /* ========== PROFILE CARD / DIGITAL ID ========== */
+        .profile-section {
+            margin-bottom: 25px;
+        }
+
+        .id-card {
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 50%, #40916c 100%);
+            border-radius: 24px;
+            padding: clamp(25px, 5vw, 35px);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(27, 67, 50, 0.3);
+            margin-bottom: 25px;
+        }
+
+        .id-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .id-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+
+        .id-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #52b788, #40916c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            border: 4px solid rgba(255,255,255,0.3);
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .id-title {
+            flex: 1;
+        }
+
+        .id-title h2 {
+            margin: 0;
+            font-size: clamp(20px, 5vw, 26px);
+            font-weight: 700;
+        }
+
+        .id-title p {
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+            font-size: clamp(14px, 3.5vw, 16px);
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: clamp(12px, 3vw, 14px);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-active {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .badge-verified {
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .badge-senior {
+            background: rgba(241, 196, 15, 0.2);
+            color: #f1c40f;
+            border: 1px solid rgba(241, 196, 15, 0.3);
+        }
+
+        .id-number {
+            background: rgba(0,0,0,0.2);
+            padding: 12px 18px;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .id-number-label {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .id-number-value {
+            font-size: clamp(18px, 4vw, 22px);
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        /* ========== DETAILS CARD ========== */
+        .details-card {
+            background: white;
+            border-radius: 24px;
+            padding: clamp(25px, 5vw, 35px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e8f5e9;
+        }
+
+        .section-title h3 {
+            margin: 0;
+            color: #1b4332;
+            font-size: clamp(18px, 4.5vw, 22px);
+            font-weight: 700;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #40916c, #2d6a4f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 600px) {
+            .details-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .detail-item {
+            background: #f8faf8;
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid #e8f5e9;
+            transition: all 0.3s ease;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-color: #40916c;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            font-size: clamp(16px, 4vw, 18px);
+            color: #1b4332;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        /* ========== QUICK ACTIONS ========== */
+        .actions-card {
+            background: white;
+            border-radius: 24px;
+            padding: clamp(25px, 5vw, 35px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        @media (min-width: 600px) {
+            .actions-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 15px;
+            border-radius: 16px;
+            border: 2px solid #e8f5e9;
+            background: #f8faf8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            text-align: center;
+        }
+
+        .action-btn:hover {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-color: #40916c;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(64, 145, 108, 0.15);
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .action-icon.edit { background: linear-gradient(135deg, #3498db, #2980b9); color: white; }
+        .action-icon.requests { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: white; }
+        .action-icon.download { background: linear-gradient(135deg, #e67e22, #d35400); color: white; }
+        .action-icon.status { background: linear-gradient(135deg, #27ae60, #229954); color: white; }
+
+        .action-label {
+            font-size: clamp(13px, 3vw, 14px);
+            font-weight: 600;
+            color: #2c3e2c;
+        }
+
+        /* ========== STATUS SUMMARY ========== */
+        .summary-card {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border-radius: 24px;
+            padding: clamp(25px, 5vw, 35px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            border: 1px solid #ffeaa7;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .summary-item h4 {
+            margin: 0 0 8px 0;
+            color: #b7791f;
+            font-size: clamp(24px, 5vw, 32px);
+            font-weight: 700;
+        }
+
+        .summary-item p {
+            margin: 0;
+            color: #92400e;
+            font-size: clamp(13px, 3.2vw, 15px);
+            font-weight: 600;
+        }
+
+        /* ========== LOGOUT SECTION ========== */
+        .logout-section {
+            text-align: center;
+            padding: 20px 0 40px 0;
+        }
+
+        .btn-logout {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: clamp(16px, 4vw, 18px);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+            text-decoration: none;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-logout:active {
+            transform: scale(0.98);
+        }
+
+        /* ========== NOT LOGGED IN ========== */
+        .not-logged {
+            text-align: center;
+            padding: 60px 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .not-logged-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .not-logged h2 {
+            color: #1b4332;
+            font-size: clamp(24px, 5vw, 30px);
+            margin-bottom: 15px;
+        }
+
+        .not-logged p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: clamp(16px, 4vw, 18px);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #40916c, #2d6a4f);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: clamp(16px, 4vw, 18px);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 106, 79, 0.4);
+        }
+
+        /* ========== EDIT PROFILE MODAL ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #1b4332, #2d6a4f);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 24px 24px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: clamp(18px, 4vw, 22px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1b4332;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8f5e9;
+            border-radius: 14px;
+            font-size: 16px;
+            font-family: inherit;
+            color: #2c3e2c;
+            background: #f8faf8;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #40916c;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        @media (min-width: 500px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-save {
+            flex: 1;
+            min-width: 140px;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #40916c, #2d6a4f);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(45, 106, 79, 0.4);
+        }
+
+        .btn-cancel {
+            flex: 1;
+            min-width: 140px;
+            padding: 16px 24px;
+            background: #f0f0f0;
+            color: #666;
+            border: 2px solid #e0e0e0;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .password-toggle {
+            position: relative;
+        }
+
+        .password-toggle input {
+            padding-right: 50px;
+        }
+
+        .toggle-eye {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+
+        .toggle-eye:hover {
+            opacity: 1;
+        }
+
+        /* Security section in modal */
+        .security-section {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #f1c40f;
+        }
+
+        .security-section h4 {
+            margin: 0 0 15px 0;
+            color: #b7791f;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .security-note {
+            font-size: 13px;
+            color: #92400e;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, #40916c, #2d6a4f);
+            color: white;
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .id-card, .details-card, .actions-card, .summary-card {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .details-card { animation-delay: 0.1s; }
+        .actions-card { animation-delay: 0.2s; }
+        .summary-card { animation-delay: 0.3s; }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .id-card {
+                border-radius: 20px;
+                padding: 20px;
+            }
+
+            .avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .action-btn {
+                padding: 15px 10px;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-save, .btn-cancel {
+                width: 100%;
+            }
+        }
+
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: linear-gradient(135deg, #1b4332 0%, #2d5016 100%);
+            color: white;
+            text-align: center;
+            padding: clamp(30px, 6vw, 40px) clamp(20px, 4vw, 40px);
+            margin-top: 40px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+
+        .footer-header {
+            margin-bottom: 25px;
+        }
+
+        .footer h2 {
+            margin: 0 0 10px 0;
+            font-size: clamp(20px, 5vw, 26px);
+            font-weight: 700;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            font-size: clamp(14px, 3.5vw, 16px);
+            opacity: 0.9;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+            margin: 25px auto;
+            max-width: 200px;
+        }
+
+        .footer-menu {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            border-radius: 30px;
+            margin: 20px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 600px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .footer-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: clamp(13px, 3.3vw, 14px);
+            min-height: 40px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-menu a:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .footer a hr {
+            background: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .box, .news, .info {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @media (max-width: 480px) {
+            .footer { border-radius: 20px 20px 0 0; }
+            .footer-menu { border-radius: 20px; padding: 10px; }
+            .box { border-radius: 16px; padding: 20px; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+</style>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleMenu()" id="menuToggle">Menu</button>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="header-badge">
+                <span>🏛️</span> Barangay Senior Citizens Information System
+            </div>
+            <h1>Barangay Piti piw piw wiw wiw</h1>
+            <p>Your gateway to senior citizen services and support</p>
+        </div>
+        <div class="header-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path fill="#f0fdf4" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="nav-container">
+        <button class="menu-toggle" onclick="toggleMenu()" id="menuToggle">Menu</button>
+        <ul class="menu" id="mainMenu">
+            <li><a href="index.html">🏠 HOME</a></li>
+            <li><a href="services.html">📋 MGA SERBISYO</a></li>
+            <li><a href="benefits.html">🎁 BENEPISYO</a></li>
+            <li><a href="announcements.html">📢 BALITA</a></li>
+            <li><a href="status.html" onclick="return checkLogin(event)">📊 STATUS</a></li>
+            <li><a href="request.html" onclick="return checkLogin(event)">📝 REQUEST</a></li>
+
+            <!-- USER DISPLAY (visible when logged in) -->
+            <li id="userDisplay">
+                <span>👤 <a id="navUserName" href="profile.html"></a></span>
+            </li>
+
+            <!-- LOGIN BUTTON (visible when NOT logged in) -->
+            <li><a href="login.html" id="btnLogin">🔐 LOGIN</a></li>
+
+            <!-- LOGOUT BUTTON (visible when logged in) -->
+            <li><a href="#" onclick="logout()" id="btnLogout" style="display:none;">🚪 LOGOUT</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="main-content" id="mainContent">
+        <!-- Content will be loaded by JavaScript -->
+    </div>
+
+    <!-- ========== EDIT PROFILE MODAL ========== -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>✏️ I-edit ang Details</h2>
+                <button class="modal-close" onclick="closeEditModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm" onsubmit="saveProfile(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editFullname">👤 Buong Pangalan</label>
+                            <input type="text" id="editFullname" name="fullname" required placeholder="Buong pangalan">
+                        </div>
+                        <div class="form-group">
+                            <label for="editUsername">🔑 Username</label>
+                            <input type="text" id="editUsername" name="username" required placeholder="Username">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editEmail">📧 Email</label>
+                            <input type="email" id="editEmail" name="email" required placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="editAge">🎂 Edad</label>
+                            <input type="number" id="editAge" name="age" min="60" max="120" required placeholder="Edad">
+                        </div>
+                        <div class="form-group">
+                            <label for="editBirthdate">🎂 Petsa ng Kapanganakan</label>
+                            <input type="date" id="editBirthdate" name="birthdate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editAddress">🏠 Tirahan</label>
+                        <textarea id="editAddress" name="address" required placeholder="Buong address"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editSeniorId">🆔 Senior Citizen ID Number</label>
+                        <input type="text" id="editSeniorId" name="seniorid" required placeholder="Senior ID Number">
+                    </div>
+
+                    <!-- SECURITY SECTION: Current Password Verification -->
+                    <div class="security-section">
+                        <h4>🔒 Security Verification</h4>
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label for="editCurrentPassword">🔑 Kasalukuyang Password (Required)</label>
+                            <div class="password-toggle">
+                                <input type="password" id="editCurrentPassword" name="currentPassword" required placeholder="Ilagay ang kasalukuyang password" autocomplete="current-password">
+                                <button type="button" class="toggle-eye" onclick="togglePassword('editCurrentPassword')">👁️</button>
+                            </div>
+                        </div>
+                        <p class="security-note">
+                            ⚠️ Para sa seguridad, kailangan ilagay ang iyong kasalukuyang password bago ma-save ang mga pagbabago.
+                        </p>
+                    </div>
+
+                    <!-- OPTIONAL: Change Password Section -->
+                    <div class="security-section" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-color: #2196F3;">
+                        <h4 style="color: #1565c0;">🔄 Palitan ang Password (Optional)</h4>
+                        <div class="form-row">
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label for="editNewPassword" style="color: #1565c0;">Bagong Password</label>
+                                <div class="password-toggle">
+                                    <input type="password" id="editNewPassword" name="newPassword" placeholder="Min. 6 characters (optional)" autocomplete="new-password">
+                                    <button type="button" class="toggle-eye" onclick="togglePassword('editNewPassword')">👁️</button>
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label for="editConfirmPassword" style="color: #1565c0;">Ulitin ang Bagong Password</label>
+                                <div class="password-toggle">
+                                    <input type="password" id="editConfirmPassword" name="confirmPassword" placeholder="Ulitin ang bagong password" autocomplete="new-password">
+                                    <button type="button" class="toggle-eye" onclick="togglePassword('editConfirmPassword')">👁️</button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="security-note" style="color: #1565c0;">
+                            💡 Iwanang blanko kung ayaw mong palitan ang password. Dapat hindi bababa sa 6 characters kung magpapalit.
+                        </p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">💾 I-save ang Pagbabago</button>
+                        <button type="button" class="btn-cancel" onclick="closeEditModal()">❌ Kanselahin</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- ========== BOOTSTRAP ID CARD DOWNLOAD MODAL ========== -->
+    <div class="modal-overlay" id="idCardModal">
+        <div class="modal-box" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2>🪪 Digital ID Card</h2>
+                <button class="modal-close" onclick="closeIdCardModal()">✕</button>
+            </div>
+            <div class="modal-body" style="padding: 0; background: #f5f5f5;">
+
+                <!-- BOOTSTRAP ID CARD -->
+                <div id="bootstrapIdCard" style="background: white; padding: 30px; position: relative; overflow: hidden;">
+
+                    <!-- Card Header -->
+                    <div style="background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 50%, #40916c 100%); 
+                                color: white; padding: 25px; text-align: center; position: relative; margin: -30px -30px 20px -30px;">
+                        <div style="font-size: 14px; text-transform: uppercase; letter-spacing: 3px; opacity: 0.9; margin-bottom: 5px;">
+                            Republic of the Philippines
+                        </div>
+                        <div style="font-size: 18px; font-weight: 700; margin-bottom: 3px;">
+                            BARANGAY PITI PIW PIW WIW WIW
+                        </div>
+                        <div style="font-size: 13px; opacity: 0.9;">
+                            Senior Citizens Information System
+                        </div>
+
+                        <!-- Decorative circles -->
+                        <div style="position: absolute; top: -20px; right: -20px; width: 80px; height: 80px; 
+                                    background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+                        <div style="position: absolute; bottom: -30px; left: -30px; width: 100px; height: 100px; 
+                                    background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div style="text-align: center; padding: 10px 0;">
+
+                        <!-- Photo Placeholder -->
+                        <div style="width: 120px; height: 120px; border-radius: 50%; 
+                                    background: linear-gradient(135deg, #52b788, #40916c); 
+                                    margin: 0 auto 15px auto; display: flex; align-items: center; justify-content: center;
+                                    border: 4px solid #e8f5e9; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                            <span id="idCardInitials" style="font-size: 48px; font-weight: 700; color: white;"></span>
+                        </div>
+
+                        <!-- Name -->
+                        <h3 id="idCardName" style="margin: 0 0 5px 0; color: #1b4332; font-size: 22px; font-weight: 700;"></h3>
+                        <p id="idCardUsername" style="margin: 0 0 20px 0; color: #666; font-size: 14px;"></p>
+
+                        <!-- Badge -->
+                        <div style="display: inline-block; background: linear-gradient(135deg, #f1c40f, #f39c12); 
+                                    color: white; padding: 8px 20px; border-radius: 20px; font-size: 13px; 
+                                    font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+                            👴 Senior Citizen
+                        </div>
+
+                        <!-- Details Grid -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left; 
+                                    background: #f8faf8; padding: 20px; border-radius: 16px; margin-bottom: 20px;">
+                            <div>
+                                <div style="font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Senior ID</div>
+                                <div id="idCardSeniorId" style="font-size: 15px; color: #1b4332; font-weight: 700; font-family: monospace;"></div>
+                            </div>
+                            <div>
+                                <div style="font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Age</div>
+                                <div id="idCardAge" style="font-size: 15px; color: #1b4332; font-weight: 700;"></div>
+                            </div>
+                            <div style="grid-column: 1 / -1;">
+                                <div style="font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Address</div>
+                                <div id="idCardAddress" style="font-size: 14px; color: #1b4332; font-weight: 600;"></div>
+                            </div>
+                            <div style="grid-column: 1 / -1;">
+                                <div style="font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Email</div>
+                                <div id="idCardEmail" style="font-size: 14px; color: #1b4332; font-weight: 600;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Barcode Placeholder -->
+                        <div style="background: #1b4332; padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+                            <div id="idCardBarcode" style="font-family: 'Libre Barcode 39', monospace; font-size: 40px; 
+                                                           color: white; letter-spacing: 2px; text-align: center;"></div>
+                            <div id="idCardBarcodeText" style="font-size: 12px; color: rgba(255,255,255,0.8); 
+                                                                font-family: monospace; margin-top: 5px;"></div>
+                        </div>
+
+                        <!-- Validity -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; 
+                                    font-size: 12px; color: #666; padding: 0 10px;">
+                            <span>Valid Until: <strong id="idCardValidUntil"></strong></span>
+                            <span style="color: #e74c3c; font-weight: 700;">NO TRANSFERABLE</span>
+                        </div>
+
+                        <!-- Signature Line -->
+                        <div style="margin-top: 25px; padding-top: 15px; border-top: 1px dashed #ddd;">
+                            <div style="font-size: 11px; color: #666; margin-bottom: 30px;">Authorized Signature</div>
+                            <div style="border-bottom: 2px solid #1b4332; width: 200px; margin: 0 auto;"></div>
+                            <div style="font-size: 13px; color: #1b4332; font-weight: 700; margin-top: 8px;">
+                                Aguilar, Rayver D.C.
+                            </div>
+                            <div style="font-size: 11px; color: #666;">Barangay Captain</div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div style="background: #f8faf8; padding: 15px; text-align: center; margin: 20px -30px -30px -30px; 
+                                border-top: 2px solid #e8f5e9;">
+                        <p style="margin: 0; font-size: 11px; color: #666;">
+                            📍 Barangay Piti piw piw wiw wiw | 📞 Contact: (02) 123-4567
+                        </p>
+                        <p style="margin: 5px 0 0 0; font-size: 10px; color: #999;">
+                            This card is property of Barangay Piti piw piw wiw wiw. If found, please return to the barangay hall.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="padding: 20px; display: flex; gap: 12px; justify-content: center;">
+                    <button onclick="printIdCard()" style="flex: 1; max-width: 200px; padding: 14px 20px; 
+                            background: linear-gradient(135deg, #40916c, #2d6a4f); color: white; border: none; 
+                            border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer;
+                            display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        🖨️ Print ID
+                    </button>
+                    <button onclick="downloadIdCard()" style="flex: 1; max-width: 200px; padding: 14px 20px; 
+                            background: linear-gradient(135deg, #3498db, #2980b9); color: white; border: none; 
+                            border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer;
+                            display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        💾 Download
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-header">
+            <h2>👴👵 BARANGAY PITI PIW PIW WIW WIW</h2>
+            <p>Senior Citizens Information System</p>
+            <p>Barangay Captain: Aguilar, Rayver D.C.</p>
+        </div>
+
+        <a href="admin-dashboard.html" target="_blank"><hr></a>
+
+        <div class="footer-menu">
+            <a href="index.html">🏠 HOME</a>
+            <a href="services.html">📋 MGA SERBISYO</a>
+            <a href="benefits.html">🎁 BENEPISYO</a>
+            <a href="announcements.html">📢 BALITA</a>
+            <a href="status.html">📊 STATUS</a>
+            <a href="request.html">📝 REQUEST</a>
+        </div>
+    </footer>
+
+
+    <script>
+    // ========== NAVIGATION ==========
+    function toggleMenu() {
+        const menu = document.getElementById('mainMenu');
+        const toggle = document.getElementById('menuToggle');
+        menu.classList.toggle('active');
+        toggle.classList.toggle('active');
+    }
+
+    function checkLogin(e) {
+        if (!localStorage.getItem('loggedIn')) {
+            e.preventDefault();
+            alert('🔐 Kailangan mag-login muna!\n\nDadalhin ka sa login page...');
+            window.location.href = 'login.html?redirect=' + encodeURIComponent(e.target.href);
+            return false;
+        }
+        return true;
+    }
+
+    function logout() {
+        if (confirm('🚪 Sigurado ka bang gusto mong mag-logout?')) {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('currentUser');
+            alert('✅ Naka logout na!\n\nBabalik sa home page...');
+            window.location.href = 'index.html';
+        }
+    }
+
+    function updateNav() {
+        const isLoggedIn = localStorage.getItem('loggedIn');
+        const userName = localStorage.getItem('fullname') || 'User';
+
+        if (isLoggedIn) {
+            document.getElementById('userDisplay').classList.add('visible');
+            document.getElementById('navUserName').textContent = userName;
+            document.getElementById('btnLogout').style.display = 'flex';
+            document.getElementById('btnLogin').style.display = 'none';
+        } else {
+            document.getElementById('userDisplay').classList.remove('visible');
+            document.getElementById('btnLogout').style.display = 'none';
+            document.getElementById('btnLogin').style.display = 'flex';
+        }
+    }
+
+    // ========== TOAST NOTIFICATION ==========
+    function showToast(message, isError = false) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = 'toast' + (isError ? ' error' : '');
+        toast.classList.add('show');
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // ========== PASSWORD TOGGLE ==========
+    function togglePassword(inputId) {
+        const input = document.getElementById(inputId);
+        input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    // ========== EDIT PROFILE MODAL ==========
+    function openEditModal() {
+        // Load current values into form
+        document.getElementById('editFullname').value = localStorage.getItem('fullname') || '';
+        document.getElementById('editUsername').value = localStorage.getItem('user') || '';
+        document.getElementById('editEmail').value = localStorage.getItem('email') || '';
+        document.getElementById('editAge').value = localStorage.getItem('age') || '';
+        document.getElementById('editAddress').value = localStorage.getItem('address') || '';
+        document.getElementById('editSeniorId').value = localStorage.getItem('seniorid') || '';
+        document.getElementById('editBirthdate').value = localStorage.getItem('birthdate') || '';
+
+        // Clear password fields
+        document.getElementById('editCurrentPassword').value = '';
+        document.getElementById('editNewPassword').value = '';
+        document.getElementById('editConfirmPassword').value = '';
+
+        document.getElementById('editModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeEditModal() {
+        document.getElementById('editModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function saveProfile(e) {
+        e.preventDefault();
+
+        // Get all form values
+        const fullname = document.getElementById('editFullname').value.trim();
+        const username = document.getElementById('editUsername').value.trim();
+        const email = document.getElementById('editEmail').value.trim();
+        const age = document.getElementById('editAge').value;
+        const birthdate = document.getElementById('editBirthdate').value;
+        const address = document.getElementById('editAddress').value.trim();
+        const seniorid = document.getElementById('editSeniorId').value.trim();
+
+        // Get password values
+        const currentPassword = document.getElementById('editCurrentPassword').value;
+        const newPassword = document.getElementById('editNewPassword').value;
+        const confirmPassword = document.getElementById('editConfirmPassword').value;
+
+        // Validation: Check required fields
+        if (!fullname || !username || !email || !age || !address || !seniorid) {
+            showToast('⚠️ Lahat ng field ay kailangan maliban sa bagong password!', true);
+            return;
+        }
+
+        // Validation: Check current password (REQUIRED)
+        const storedPassword = localStorage.getItem('pass');
+        if (!currentPassword) {
+            showToast('⚠️ Kailangan ilagay ang kasalukuyang password!', true);
+            return;
+        }
+        if (currentPassword !== storedPassword) {
+            showToast('❌ Mali ang kasalukuyang password! Subukan ulit.', true);
+            return;
+        }
+
+        // Validation: Check new password if provided
+        if (newPassword) {
+            if (newPassword !== confirmPassword) {
+                showToast('⚠️ Hindi magkatugma ang bagong password!', true);
+                return;
+            }
+            if (newPassword.length < 6) {
+                showToast('⚠️ Ang bagong password ay dapat hindi bababa sa 6 characters!', true);
+                return;
+            }
+        }
+
+        // Validation: Check age
+        if (parseInt(age) < 60) {
+            showToast('⚠️ Dapat 60 years old pataas!', true);
+            return;
+        }
+
+        // Save profile data to localStorage
+        localStorage.setItem('fullname', fullname);
+        localStorage.setItem('user', username);
+        localStorage.setItem('email', email);
+        localStorage.setItem('age', age);
+        localStorage.setItem('birthdate', birthdate);
+        localStorage.setItem('address', address);
+        localStorage.setItem('seniorid', seniorid);
+
+        // Save new password only if provided
+        if (newPassword) {
+            localStorage.setItem('pass', newPassword);
+        }
+
+        // Close modal and refresh
+        closeEditModal();
+        showToast('✅ Matagumpay na na-update ang profile!');
+
+        // Reload profile content and nav
+        setTimeout(() => {
+            updateNav();
+            loadProfile();
+        }, 300);
+    }
+
+    // Close modal on overlay click
+    document.getElementById('editModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeEditModal();
+        }
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeEditModal();
+        }
+    });
+
+        // ========== ID CARD FUNCTIONS ==========
+    function openSeniorIdCard() {
+        const fullname = localStorage.getItem('fullname') || 'Hindi Kilala';
+        const seniorid = localStorage.getItem('seniorid') || 'SC000000000';
+        const address = localStorage.getItem('address') || 'N/A';
+        const age = localStorage.getItem('age') || '60';
+
+        const params = new URLSearchParams({
+            name: fullname,
+            id: seniorid,
+            address: address,
+            age: age
+        });
+
+        window.open('id_card.html?' + params.toString(), '_blank');
+    }
+
+    function openIdCardModal() {
+        const fullname = localStorage.getItem('fullname') || 'Hindi Kilala';
+        const username = localStorage.getItem('user') || 'user';
+        const email = localStorage.getItem('email') || 'N/A';
+        const age = localStorage.getItem('age') || 'N/A';
+        const address = localStorage.getItem('address') || 'N/A';
+        const seniorid = localStorage.getItem('seniorid') || 'N/A';
+
+        const initials = fullname.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+        // Populate ID card
+        document.getElementById('idCardInitials').textContent = initials;
+        document.getElementById('idCardName').textContent = fullname;
+        document.getElementById('idCardUsername').textContent = '@' + username;
+        document.getElementById('idCardSeniorId').textContent = seniorid;
+        document.getElementById('idCardAge').textContent = age + ' years old';
+        document.getElementById('idCardAddress').textContent = address;
+        document.getElementById('idCardEmail').textContent = email;
+
+        // Generate barcode-like text
+        document.getElementById('idCardBarcode').textContent = '*' + seniorid.replace(/-/g, '') + '*';
+        document.getElementById('idCardBarcodeText').textContent = seniorid;
+
+        // Valid until (1 year from now)
+        const validDate = new Date();
+        validDate.setFullYear(validDate.getFullYear() + 1);
+        document.getElementById('idCardValidUntil').textContent = validDate.toLocaleDateString('tl-PH', {
+            year: 'numeric', month: 'long', day: 'numeric'
+        });
+
+        document.getElementById('idCardModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeIdCardModal() {
+        document.getElementById('idCardModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function printIdCard() {
+        const printContent = document.getElementById('bootstrapIdCard').innerHTML;
+        const originalContent = document.body.innerHTML;
+
+        document.body.innerHTML = `
+            <div style="max-width: 400px; margin: 0 auto; padding: 20px;">
+                ${printContent}
+            </div>
+        `;
+        window.print();
+        document.body.innerHTML = originalContent;
+
+        // Re-initialize after print
+        setTimeout(() => {
+            updateNav();
+            loadProfile();
+            location.reload();
+        }, 100);
+    }
+
+    function downloadIdCard() {
+        // Create a canvas from the ID card
+        const idCard = document.getElementById('bootstrapIdCard');
+
+        // Use html2canvas approach or simple alert for now
+        // Since we can't use external libraries easily, we'll create a data URL approach
+        const svgData = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600">
+            <foreignObject width="100%" height="100%">
+                <div xmlns="http://www.w3.org/1999/xhtml">
+                    ${idCard.outerHTML}
+                </div>
+            </foreignObject>
+        </svg>`;
+
+        const svgBlob = new Blob([svgData], {type: 'image/svg+xml;charset=utf-8'});
+        const url = URL.createObjectURL(svgBlob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Senior-Citizen-ID-' + (localStorage.getItem('user') || 'user') + '.svg';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast('✅ ID Card downloaded!');
+    }
+
+    // Close ID card modal on overlay click
+    document.getElementById('idCardModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeIdCardModal();
+        }
+    });
+
+    // ========== BIRTHDAY FUNCTIONS ==========
+function getBirthdayInfo() {
+    const birthdate = localStorage.getItem('birthdate'); // format: YYYY-MM-DD
+    if (!birthdate) return null;
+    
+    const today = new Date();
+    const birth = new Date(birthdate);
+    const thisYear = today.getFullYear();
+    
+    // Calculate next birthday
+    let nextBirthday = new Date(thisYear, birth.getMonth(), birth.getDate());
+    nextBirthday.setHours(0,0,0,0); // Normalize time
+    if (nextBirthday < today) {
+        nextBirthday.setFullYear(thisYear + 1);
+    }
+    
+    // Calculate age
+    let age = thisYear - birth.getFullYear();
+    const monthDiff = today.getMonth() - birth.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+        age--;
+    }
+    
+    // Check if birthday today
+    const isBirthdayToday = today.getMonth() === birth.getMonth() && today.getDate() === birth.getDate();
+    
+    // Days until birthday
+    const diffTime = nextBirthday - today;
+    const daysUntil = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    
+    return {
+        birthdate: birthdate,
+        age: age,
+        isToday: isBirthdayToday,
+        daysUntil: daysUntil,
+        nextBirthday: nextBirthday.toLocaleDateString('tl-PH', { month: 'long', day: 'numeric' })
+    };
+}
+
+function getBirthdayBadge() {
+    const info = getBirthdayInfo();
+    if (!info) return '';
+    
+    if (info.isToday) {
+        return `<div style="background: linear-gradient(135deg, #f1c40f, #e67e22); color: white; padding: 10px 20px; border-radius: 20px; font-weight: 700; text-align: center; margin-bottom: 15px; animation: pulse 2s infinite;">🎂 Maligayang Kaarawan! ${info.age} years old ka na!</div>`;
+    } else if (info.daysUntil <= 7) {
+        return `<div style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; padding: 10px 20px; border-radius: 20px; font-weight: 600; text-align: center; margin-bottom: 15px;">🎉 ${info.daysUntil} araw na lang, kaarawan mo na! (${info.nextBirthday})</div>`;
+    }
+    return `<div style="background: rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 15px; font-size: 13px; text-align: center; margin-bottom: 15px; opacity: 0.9;">🎂 Next Birthday: ${info.nextBirthday} • Magiging ${info.age + 1} years old</div>`;
+}
+
+// ========== PROFILE CONTENT ==========
+    function loadProfile() {
+        const mainContent = document.getElementById('mainContent');
+        const isLoggedIn = localStorage.getItem('loggedIn');
+
+        if (!isLoggedIn) {
+            mainContent.innerHTML = `
+                <div class="not-logged">
+                    <div class="not-logged-icon">🔒</div>
+                    <h2>Hindi Naka-login</h2>
+                    <p>Kailangan mong mag-login muna para makita ang iyong profile at mga detalye.</p>
+                    <a href="login.html?redirect=profile.html" class="btn-primary">🔐 Mag-Login</a>
+                </div>
+            `;
+            return;
+        }
+
+        // Get user data from localStorage
+        const fullname = localStorage.getItem('fullname') || 'Hindi Kilala';
+        const username = localStorage.getItem('user') || 'user';
+        const email = localStorage.getItem('email') || 'N/A';
+        const age = localStorage.getItem('age') || 'N/A';
+        const address = localStorage.getItem('address') || 'N/A';
+        const seniorid = localStorage.getItem('seniorid') || 'N/A';
+
+        // Generate initials
+        const initials = fullname.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+        // Generate member since date
+        const memberSince = localStorage.getItem('memberSince') || new Date().toLocaleDateString('tl-PH', {
+            year: 'numeric', month: 'long', day: 'numeric'
+        });
+
+        mainContent.innerHTML = `
+            <!-- DIGITAL ID CARD -->
+            <div class="profile-section">
+                <div class="id-card">
+                    <div class="id-header">
+                        <div class="avatar">${initials}</div>
+                        <div class="id-title">
+                            <h2>${fullname}</h2>
+                            <p>@${username} • ${email}</p>
+                        </div>
+                    </div>
+
+                    ${getBirthdayBadge()}
+                            <div class="badge-container">
+                                <span class="badge badge-active">🟢 Active Member</span>
+                                <span class="badge badge-verified">✅ Verified</span>
+                                <span class="badge badge-senior">👴 Senior Citizen</span>
+                            </div>
+
+                    <div class="id-number">
+                        <div class="id-number-label">Senior Citizen ID Number</div>
+                        <div class="id-number-value">${seniorid}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PERSONAL DETAILS -->
+            <div class="details-card">
+                <div class="section-title">
+                    <div class="section-icon">📋</div>
+                    <h3>Mga Detalye ng Profile</h3>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">👤 Buong Pangalan</div>
+                        <div class="detail-value">${fullname}</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">🔑 Username</div>
+                        <div class="detail-value">${username}</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">🎂 Edad</div>
+                        <div class="detail-value">${age} taong gulang</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">📧 Email</div>
+                        <div class="detail-value">${email}</div>
+                    </div>
+
+                    <div class="detail-item">
+                    <div class="detail-label">🎂 Kaarawan</div>
+                    <div class="detail-value">${localStorage.getItem('birthdate') ? new Date(localStorage.getItem('birthdate') + 'T00:00:00').toLocaleDateString('tl-PH', {month:'long', day:'numeric',year:'numeric'}) : 'N/A'}</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">🏠 Tirahan</div>
+                        <div class="detail-value">${address}</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">🆔 Senior ID</div>
+                        <div class="detail-value">${seniorid}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="actions-card">
+                <div class="section-title">
+                    <div class="section-icon">⚡</div>
+                    <h3>Mabilis na Aksyon</h3>
+                </div>
+
+                <div class="actions-grid">
+                    <a href="#" class="action-btn" onclick="openEditModal(); return false;">
+                        <div class="action-icon edit">✏️</div>
+                        <span class="action-label">Edit Profile</span>
+                    </a>
+
+                    <a href="request.html" class="action-btn">
+                        <div class="action-icon requests">📝</div>
+                        <span class="action-label">Mga Request</span>
+                    </a>
+
+                    <a href="id-card.html" class="action-btn" onclick="openSeniorIdCard(); return false;">
+                        <div class="action-icon download">💾</div>
+                        <span class="action-label">Download Senior Citizen ID</span>
+                    </a>
+
+                    <a href="status.html" class="action-btn">
+                        <div class="action-icon status">📊</div>
+                        <span class="action-label">Status</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ACCOUNT SUMMARY -->
+            <div class="summary-card">
+                <div class="section-title">
+                    <div class="section-icon" style="background: linear-gradient(135deg, #f1c40f, #f39c12);">📊</div>
+                    <h3>Buod ng Account</h3>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <h4>1</h4>
+                        <p>Account Created</p>
+                    </div>
+                    <div class="summary-item">
+                        <h4>0</h4>
+                        <p>Active Requests</p>
+                    </div>
+                    <div class="summary-item">
+                        <h4>0</h4>
+                        <p>Completed</p>
+                    </div>
+                    <div class="summary-item">
+                        <h4>${memberSince}</h4>
+                        <p>Member Since</p>
+                    </div>
+                </div>
+            </div>
+
+        `;
+    }
+
+    // Initialize
+    updateNav();
+    loadProfile();
+</script>
+</body>
+</html> 

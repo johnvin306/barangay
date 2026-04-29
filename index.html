@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Barangay Piti piw piw wiw wiw - Senior Citizens</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-size: clamp(16px, 4vw, 18px);
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4f0 0%, #e8f5e9 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+            color: #2c3e2c;
+        }
+        
+        /* ========== HEADER ========== */
+        .header {
+            background: rgba(27, 67, 50, 0.95);
+            color: white;
+            padding: clamp(30px, 6vw, 50px) clamp(20px, 5vw, 40px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: clamp(12px, 3vw, 14px);
+            font-weight: 500;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: clamp(28px, 6vw, 42px);
+            word-wrap: break-word;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+        
+        .header p {
+            margin: 16px 0 0 0;
+            font-size: clamp(16px, 3.5vw, 19px);
+            opacity: 0.92;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        .header-wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            line-height: 0;
+        }
+        
+        .header-wave svg {
+            display: block;
+            width: 100%;
+            height: 60px;
+        }
+        
+        /* ========== NAVIGATION ========== */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(27, 67, 50, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-radius: 100px;
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: block;
+            background: linear-gradient(145deg, #2d5016, #1b4332);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            font-size: 18px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-toggle::before {
+            content: "☰ ";
+            font-weight: bold;
+        }
+        
+        .menu-toggle.active::before {
+            content: "✕ ";
+        }
+        
+        .menu-toggle:active {
+            transform: scale(0.98);
+        }
+        
+        /* Main Menu */
+        .menu {
+            display: none;
+            flex-direction: column;
+            background: linear-gradient(145deg, #2d5016, #1b4332);
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .menu.active {
+            display: flex;
+            max-height: 500px;
+        }
+        
+        .menu li {
+            width: 100%;
+        }
+        
+        .menu a, .menu span {
+            color: white;
+            text-decoration: none;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 16px;
+            min-height: 48px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .menu a:hover, .menu a:active {
+            background: rgba(255,255,255,0.15);
+            padding-left: 28px;
+        }
+        
+        /* User Display */
+        #userDisplay {
+            display: none;
+            background: rgba(255,255,255,0.1);
+            font-weight: 600;
+        }
+        
+        #userDisplay.visible {
+            display: flex;
+        }
+        
+        /* Desktop Menu */
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+            
+            .menu {
+                display: flex !important;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                flex-wrap: wrap;
+                padding: 8px;
+                gap: 6px;
+                max-height: none;
+                background: transparent;
+            }
+            
+            .menu li {
+                width: auto;
+            }
+            
+            .menu a, .menu span {
+                border-radius: 25px;
+                border-bottom: none;
+                padding: 10px 18px;
+                background: rgba(255,255,255,0.1);
+            }
+            
+            .menu a:hover {
+                background: rgba(255,255,255,0.2);
+                transform: translateY(-2px);
+                padding-left: 18px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+            
+            #userDisplay {
+                border-radius: 20px;
+                border: 1px solid rgba(255,255,255,0.2);
+                order: 99;
+            }
+            
+            #userDisplay.visible {
+                display: inline-flex;
+            }
+        }
+        
+        /* ========== MAIN CONTENT ========== */
+        .main {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: clamp(15px, 4vw, 25px);
+        }
+        
+        .box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: clamp(25px, 6vw, 35px);
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+        }
+        
+        .box h2 {
+            color: #1b4332;
+            margin-top: 0;
+            font-size: clamp(24px, 5.5vw, 28px);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin-top: 25px;
+        }
+        
+        @media (min-width: 480px) {
+            .buttons {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .btn {
+            padding: clamp(20px, 5vw, 22px);
+            font-size: clamp(17px, 4.5vw, 19px);
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 60px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .btn-green { background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%); }
+        .btn-blue { background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%); }
+        .btn-orange { background: linear-gradient(135deg, #f4a261 0%, #e76f51 100%); }
+        .btn-purple { background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%); }
+        
+        /* News Box */
+        .news {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border-left: 5px solid #ffc107;
+            padding: clamp(20px, 5vw, 25px);
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 30px rgba(255, 193, 7, 0.15);
+        }
+        
+        .news h3 {
+            color: #856404;
+            margin-top: 0;
+            font-size: clamp(20px, 5vw, 24px);
+            font-weight: 700;
+        }
+        
+        .news-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: clamp(15px, 4vw, 18px);
+            margin: 12px 0;
+            border-left: 4px solid #ffc107;
+            border-radius: 12px;
+            font-size: clamp(15px, 3.8vw, 16px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        
+        .news-item:hover { transform: translateX(5px); }
+        
+        /* Info Box */
+        .info {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #2196F3;
+            padding: clamp(20px, 5vw, 25px);
+            margin-bottom: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(33, 150, 243, 0.15);
+        }
+        
+        .info h3 {
+            color: #1565c0;
+            margin-top: 0;
+            font-size: clamp(20px, 5vw, 24px);
+            font-weight: 700;
+        }
+        
+        /* CTA Button */
+        .cta-container { text-align: center; margin-top: 30px; }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            color: white;
+            padding: clamp(18px, 4.5vw, 20px) clamp(35px, 7vw, 45px);
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: clamp(18px, 4.5vw, 22px);
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(45, 106, 79, 0.3);
+            min-height: 60px;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(45, 106, 79, 0.4);
+        }
+        
+        /* ========== FOOTER ========== */
+        .footer {
+            background: rgba(27, 67, 50, 0.95);
+            color: white;
+            text-align: center;
+            padding: clamp(30px, 6vw, 40px) clamp(20px, 4vw, 40px);
+            margin-top: 40px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .footer-header {
+            margin-bottom: 25px;
+        }
+        
+        .footer h2 {
+            margin: 0 0 10px 0;
+            font-size: clamp(20px, 5vw, 26px);
+            font-weight: 700;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+            font-size: clamp(14px, 3.5vw, 16px);
+            opacity: 0.9;
+        }
+        
+        .footer-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+            margin: 25px auto;
+            max-width: 200px;
+        }
+        
+        .footer-menu {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            border-radius: 30px;
+            margin: 20px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 600px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .footer-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: clamp(13px, 3.3vw, 14px);
+            min-height: 40px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .footer-menu a:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .box, .news, .info {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @media (max-width: 480px) {
+            .footer { border-radius: 20px 20px 0 0; }
+            .footer-menu { border-radius: 20px; padding: 10px; }
+            .box { border-radius: 16px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleMenu()" id="menuToggle">Menu</button>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="header-badge">
+                <span>🏛️</span> Barangay Senior Citizens Information System
+            </div>
+            <h1>Barangay Piti piw piw wiw wiw</h1>
+            <p>Your gateway to senior citizen services and support</p>
+        </div>
+        <div class="header-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path fill="#f0fdf4" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="nav-container">
+        <button class="menu-toggle" onclick="toggleMenu()" id="menuToggle">Menu</button>
+        <ul class="menu" id="mainMenu">
+            <li><a href="index.html">🏠 HOME</a></li>
+            <li><a href="services.html">📋 MGA SERBISYO</a></li>
+            <li><a href="benefits.html">🎁 BENEPISYO</a></li>
+            <li><a href="announcements.html">📢 BALITA</a></li>
+            <li><a href="status.html" onclick="return checkLogin(event)">📊 STATUS</a></li>
+            <li><a href="request.html" onclick="return checkLogin(event)">📝 REQUEST</a></li>
+            
+            <!-- USER DISPLAY (visible when logged in) -->
+            <li id="userDisplay">
+                <span>👤 <a id="navUserName" href="profile.html"></a></span>
+            </li>
+            
+            <!-- LOGIN BUTTON (visible when NOT logged in) -->
+            <li><a href="login.html" id="btnLogin">🔐 LOGIN</a></li>
+            
+            <!-- LOGOUT BUTTON (visible when logged in) -->
+            <li><a href="#" onclick="logout()" id="btnLogout" style="display:none;">🚪 LOGOUT</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="main">
+        
+        <!-- Welcome -->
+        <div class="box">
+            <h2>✨ Maligayang Pagdating!</h2>
+            <p>Ito ang website para sa mga <strong>Senior Citizens</strong> ng Barangay <b>Piti piw piw wiw wiw.</b></p>
+            <p>Dito pwede kayong mag-request ng tulong at makita ang inyong mga application.</p>
+            
+            <div class="buttons">
+                <a href="login.html" class="btn btn-green">🔐 MAG-LOGIN</a>
+                <a href="register.html" class="btn btn-blue">📝 MAG-REGISTER</a>
+                <a href="services.html" class="btn btn-orange">📋 MGA SERBISYO</a>
+                <a href="announcements.html" class="btn btn-purple">📢 MGA BALITA</a>
+            </div>
+        </div>
+
+        <!-- News -->
+        <div class="news">
+            <h3>📢 MGA PAALALA</h3>
+            
+            <div class="news-item">
+                <strong>Mayo 18, 2026 - Libreng Check-up</strong><br>
+                May libreng medical check-up sa Barangay Health Center sa lunes.
+            </div>
+            
+            <div class="news-item">
+                <strong>Mayo 22, 2026 - Social Pension</strong><br>
+                Mag-start na ang pagbibigay ng social pension sa mga qualified senior citizens.
+            </div>
+            
+            <div class="news-item">
+                <strong>Mayo 5, 2026 - Zumba Session</strong><br>
+                Zumba para sa mga seniors tuwing Huwebes at , 6:00 AM sa Barangay Plaza.
+            </div>
+        </div>
+
+        <!-- Services -->
+        <div class="box">
+            <h2>📋 Mga Serbisyo Para Sa Inyo</h2>
+            <ul>
+                <li><strong>Tulong Medikal</strong> - Libreng check-up, gamot, at laboratory test</li>
+                <li><strong>Tulong Pinansyal</strong> - Social pension (<b>₱500/buwan</b>), burial assistance</li>
+                <li><strong>Transportasyon</strong> - Sakay papuntang hospital o health center</li>
+                <li><strong>Pagkain</strong> - Food packs at meal programs</li>
+                <li><strong>Dokumento</strong> - ID renewal, certificate, at iba pa</li>
+            </ul>
+            <div class="cta-container">
+                <a href="services.html" class="cta-button">📋 TINGNAN LAHAT NG SERBISYO 👉</a>
+            </div>
+        </div>
+
+        <!-- How to Use -->
+        <div class="box">
+            <h2>❓ Paano Gamitin ang Website</h2>
+            <ol>
+                <li><strong>Mag-register</strong> muna kung wala pa kayong account</li>
+                <li><strong>Mag-login</strong> gamit ang username at password</li>
+                <li>Piliin ang <strong>serbisyo</strong> na kailangan ninyo</li>
+                <li>Fill-up ang <strong>form</strong> at i-submit</li>
+                <li>Track ang inyong request sa <strong>My Status</strong></li>
+            </ol>
+        </div>
+
+        <!-- Contact -->
+        <div class="info">
+            <h3>📞 Contact Information</h3>
+            <p><strong>Barangay Hall:</strong> (02) 8123-4567</p>
+            <p><strong>Health Center:</strong> (02) 8987-6543</p>
+            <p><strong>OSCA Office:</strong> (02) 8456-7890</p>
+            <p><strong>Captain:</strong> Aguilar, Rayver D.C.</p>
+            <p><strong>Address:</strong> Barangay Piti piw piw wiw wiw</p>
+        </div>
+
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-header">
+            <h2>👴👵 BARANGAY PITI PIW PIW WIW WIW</h2>
+            <p>Senior Citizens Information System</p>
+            <p>Barangay Captain: Aguilar, Rayver D.C.</p>
+        </div>
+        
+        <hr>
+        <div class="footer-menu">
+            <a href="index.html">🏠 HOME</a>
+            <a href="services.html">📋 MGA SERBISYO</a>
+            <a href="benefits.html">🎁 BENEPISYO</a>
+            <a href="announcements.html">📢 BALITA</a>
+            <a href="status.html">📊 STATUS</a>
+            <a href="request.html">📝 REQUEST</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

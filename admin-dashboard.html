@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Admin Dashboard - Barangay Piti piw piw wiw wiw</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            font-size: clamp(16px, 4vw, 18px);
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4f0 0%, #e8f5e9 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+            color: #2c3e2c;
+        }
+        
+        .main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: clamp(15px, 4vw, 25px);
+        }
+        
+        .page-title {
+            text-align: center;
+            color: #1b4332;
+            font-size: clamp(28px, 6.5vw, 36px);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            font-size: clamp(15px, 3.8vw, 17px);
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        /* ========== ADMIN LOGIN ========== */
+        .admin-login-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: clamp(30px, 6vw, 40px);
+            max-width: 480px;
+            margin: 60px auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .admin-login-card h2 {
+            color: #1b4332;
+            margin-bottom: 25px;
+            font-size: clamp(22px, 5vw, 26px);
+        }
+        
+        .admin-login-card .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .admin-login-card label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e2c;
+        }
+        
+        .admin-login-card input {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            min-height: 52px;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-login-card input:focus {
+            outline: none;
+            border-color: #40916c;
+            box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.1);
+        }
+        
+        .btn-admin-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1b4332 0%, #2d5016 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            min-height: 56px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(27, 67, 50, 0.3);
+            margin-top: 10px;
+        }
+        
+        .btn-admin-login:hover {
+            box-shadow: 0 6px 20px rgba(27, 67, 50, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-admin-login:active {
+            transform: scale(0.98);
+        }
+        
+        /* ========== STATS ROW ========== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(15px, 3vw, 20px);
+            margin-bottom: 30px;
+        }
+        
+        @media (min-width: 640px) {
+            .stats-row {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: clamp(20px, 4vw, 25px);
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border: 3px solid transparent;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-box.pending { border-color: #f4a261; }
+        .stat-box.approved { border-color: #40916c; }
+        .stat-box.denied { border-color: #e74c3c; }
+        .stat-box.total { border-color: #1b4332; }
+        
+        .stat-number {
+            font-size: clamp(32px, 7vw, 40px);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .stat-box.pending .stat-number { color: #f4a261; }
+        .stat-box.approved .stat-number { color: #40916c; }
+        .stat-box.denied .stat-number { color: #e74c3c; }
+        .stat-box.total .stat-number { color: #1b4332; }
+        
+        .stat-label {
+            font-size: clamp(13px, 3vw, 14px);
+            color: #666;
+            font-weight: 600;
+        }
+        
+        /* ========== SEARCH & FILTER ========== */
+        .controls-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: clamp(25px, 5vw, 30px);
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        
+        .controls-box h3 {
+            color: #1b4332;
+            margin-top: 0;
+            font-size: clamp(18px, 4.5vw, 22px);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .search-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        @media (min-width: 480px) {
+            .search-row {
+                flex-direction: row;
+            }
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 14px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            min-height: 52px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #40916c;
+            box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.1);
+        }
+        
+        .btn-search {
+            padding: 14px 30px;
+            background: linear-gradient(135deg, #1b4332 0%, #2d5016 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            min-height: 52px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(27, 67, 50, 0.3);
+        }
+        
+        .btn-search:hover {
+            box-shadow: 0 6px 20px rgba(27, 67, 50, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-filter {
+            padding: 10px 18px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            min-height: 40px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .btn-filter:hover,
+        .btn-filter.active {
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
+        }
+        
+        /* ========== REQUESTS TABLE ========== */
+        .requests-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .requests-header {
+            padding: clamp(20px, 4vw, 25px);
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        @media (min-width: 640px) {
+            .requests-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+        
+        .requests-header h3 {
+            color: #1b4332;
+            margin: 0;
+            font-size: clamp(20px, 5vw, 24px);
+            font-weight: 700;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f4f0 100%);
+            padding: clamp(15px, 3.5vw, 18px);
+            text-align: left;
+            font-weight: 700;
+            color: #1b4332;
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        
+        td {
+            padding: clamp(15px, 3.5vw, 18px);
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+        
+        tr:hover {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f5f5f5 100%);
+        }
+        
+        .ref-number {
+            font-weight: 700;
+            color: #1b4332;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            word-break: break-all;
+            background: linear-gradient(135deg, #e8f5e9 0%, #d4edda 100%);
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        
+        .status-pending {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            color: #856404;
+        }
+        
+        .status-approved {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+        }
+        
+        .status-denied {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+        }
+        
+        .status-completed {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: #0d47a1;
+        }
+        
+        .urgency-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        
+        .urgency-normal {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+        }
+        
+        .urgency-urgent {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            color: #856404;
+        }
+        
+        .urgency-emergency {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+        }
+        
+        /* Action Buttons */
+        .action-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-approve {
+            padding: 8px 14px;
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(45, 106, 79, 0.3);
+        }
+        
+        .btn-approve:hover {
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-deny {
+            padding: 8px 14px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-deny:hover {
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-delete {
+            padding: 8px 14px;
+            background: linear-gradient(135deg, #7f8c8d 0%, #95a5a6 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(127, 140, 141, 0.3);
+        }
+        
+        .btn-delete:hover {
+            box-shadow: 0 4px 12px rgba(127, 140, 141, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-view {
+            padding: 8px 14px;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-view:hover {
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: clamp(50px, 12vw, 60px) clamp(25px, 5vw, 25px);
+        }
+        
+        .empty-state-icon {
+            font-size: clamp(60px, 14vw, 70px);
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .empty-state h3 {
+            color: #666;
+            margin: 0 0 12px 0;
+            font-size: clamp(22px, 5.5vw, 26px);
+            font-weight: 700;
+        }
+        
+        .empty-state p {
+            color: #999;
+            margin-bottom: 25px;
+            font-size: clamp(16px, 4vw, 18px);
+        }
+        
+        /* ========== MODAL ========== */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        
+        .modal-bg.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            max-width: 550px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: clamp(30px, 6vw, 35px);
+            position: relative;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.2);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #999;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: #f5f5f5;
+            color: #666;
+        }
+        
+        .modal h2 {
+            color: #1b4332;
+            margin-top: 0;
+            font-size: clamp(24px, 5.5vw, 26px);
+            padding-right: 50px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            flex-direction: column;
+        }
+        
+        @media (min-width: 480px) {
+            .detail-row {
+                flex-direction: row;
+            }
+        }
+        
+        .detail-label {
+            color: #666;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        @media (min-width: 480px) {
+            .detail-label {
+                width: 160px;
+                margin-bottom: 0;
+            }
+        }
+        
+        .detail-value {
+            color: #2c3e2c;
+            flex: 1;
+            font-weight: 500;
+        }
+        
+        .timeline {
+            margin-top: 25px;
+            padding-left: 25px;
+            border-left: 4px solid #e0e0e0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 25px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            box-shadow: 0 2px 8px rgba(45, 106, 79, 0.3);
+        }
+        
+        .timeline-item.pending::before {
+            background: linear-gradient(135deg, #f4a261 0%, #e76f51 100%);
+        }
+        
+        .timeline-item.denied::before {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .timeline-date {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .timeline-title {
+            font-weight: 700;
+            color: #2c3e2c;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-item div:last-child {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .stat-box, .controls-box, .requests-box {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @media (max-width: 480px) {
+            .footer { border-radius: 20px 20px 0 0; }
+            .footer-menu { border-radius: 20px; padding: 10px; }
+            .action-btns {
+                flex-direction: column;
+            }
+            .btn-approve, .btn-deny, .btn-delete, .btn-view {
+                width: 100%;
+            }
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, #40916c, #2d6a4f);
+            color: white;
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.error {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .toast.success {
+            background: linear-gradient(135deg, #40916c, #2d6a4f);
+        }
+    </style>    
+</head>
+<body>
+
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="main">
+        
+        <h1 class="page-title">⚙️ Admin Dashboard</h1>
+        <p class="page-subtitle">Manage all service requests from senior citizens</p>
+        
+        <!-- ADMIN LOGIN -->
+        <div id="adminLoginSection">
+            <div class="admin-login-card">
+                <h2>🔐 Admin Login</h2>
+                <form id="adminLoginForm" onsubmit="return adminLogin(event)">
+                    <div class="input-group">
+                        <label>Admin Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+                    </div>
+                    <button type="submit" class="btn-admin-login">LOGIN AS ADMIN</button>
+                    <p style="color: white;">djcjr@admin12345</p>
+                </form>
+            </div>
+        </div>
+        
+        <!-- ADMIN DASHBOARD (hidden until login) -->
+        <div id="adminDashboardSection" style="display: none;">
+            
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-box pending">
+                    <div class="stat-number" id="pendingCount">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-box approved">
+                    <div class="stat-number" id="approvedCount">0</div>
+                    <div class="stat-label">Approved</div>
+                </div>
+                <div class="stat-box denied">
+                    <div class="stat-number" id="deniedCount">0</div>
+                    <div class="stat-label">Denied</div>
+                </div>
+                <div class="stat-box total">
+                    <div class="stat-number" id="totalCount">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+            </div>
+            
+            <!-- Search & Filter -->
+            <div class="controls-box">
+                <h3>🔍 Search & Filter</h3>
+                <div class="search-row">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search by reference number, name, or service...">
+                    <button class="btn-search" onclick="searchRequests()">SEARCH</button>
+                </div>
+                <div class="filter-buttons">
+                    <button class="btn-filter active" onclick="filterRequests('all')">All</button>
+                    <button class="btn-filter" onclick="filterRequests('pending')">Pending</button>
+                    <button class="btn-filter" onclick="filterRequests('approved')">Approved</button>
+                    <button class="btn-filter" onclick="filterRequests('denied')">Denied</button>
+                    <button class="btn-filter" onclick="filterRequests('completed')">Completed</button>
+                </div>
+            </div>
+            
+            <!-- Requests Table -->
+            <div class="requests-box">
+                <div class="requests-header">
+                    <h3>📋 All Requests</h3>
+                    <button class="btn-delete" onclick="deleteAllRequests()" style="padding: 10px 20px; font-size: 14px;">🗑️ Delete All</button>
+                </div>
+                <div class="table-container" id="requestsTableContainer">
+                    <!-- Table populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-bg" id="detailModal">
+        <div class="modal">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2>📄 Request Details</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ========== ADMIN DASHBOARD SCRIPT ==========
+        
+        const ADMIN_PASSWORD = 'djcjr@admin12345';
+        let allRequests = [];
+        let isAdminLoggedIn = false;
+        
+        // Service icons mapping
+        const serviceIcons = {
+            'medical': '💊',
+            'financial': '💰',
+            'education': '🎓',
+            'transport': '🚌',
+            'food': '🍱',
+            'document': '📄'
+        };
+        
+        function adminLogin(e) {
+            // Prevent default form submission
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            const passInput = document.getElementById('adminPassword');
+            if (!passInput) {
+                alert('Error: Password input not found!');
+                return false;
+            }
+            
+            const pass = passInput.value;
+            
+            if (pass === ADMIN_PASSWORD) {
+                // SUCCESS - Show dashboard
+                isAdminLoggedIn = true;
+                localStorage.setItem('adminLoggedIn', 'true');
+                
+                // Hide login section
+                const loginSection = document.getElementById('adminLoginSection');
+                if (loginSection) {
+                    loginSection.style.display = 'none';
+                }
+                
+                // Show dashboard section
+                const dashboardSection = document.getElementById('adminDashboardSection');
+                if (dashboardSection) {
+                    dashboardSection.style.display = 'block';
+                }
+                
+                // Show success message
+                showToast('✅ Admin login successful!');
+                
+                // Load requests data
+                loadAllRequests();
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                // WRONG PASSWORD
+                showToast('❌ Wrong admin password!', true);
+                passInput.value = '';
+                passInput.focus();
+            }
+            
+            // Always return false to prevent form submission
+            return false;
+        }
+        
+        function checkAdminLogin() {
+            if (localStorage.getItem('adminLoggedIn') === 'true') {
+                isAdminLoggedIn = true;
+                
+                const loginSection = document.getElementById('adminLoginSection');
+                const dashboardSection = document.getElementById('adminDashboardSection');
+                
+                if (loginSection) loginSection.style.display = 'none';
+                if (dashboardSection) dashboardSection.style.display = 'block';
+                
+                loadAllRequests();
+            }
+        }
+        
+        function adminLogout() {
+            localStorage.removeItem('adminLoggedIn');
+            isAdminLoggedIn = false;
+            window.location.href = 'index.html';
+        }
+        
+        function showToast(message, isError) {
+            const toast = document.getElementById('toast');
+            if (!toast) {
+                alert(message);
+                return;
+            }
+            toast.textContent = message;
+            toast.className = 'toast' + (isError ? ' error' : ' success');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        function loadAllRequests() {
+            try {
+                allRequests = JSON.parse(localStorage.getItem('requests') || '[]');
+            } catch (e) {
+                allRequests = [];
+            }
+            updateStats();
+            displayRequests(allRequests);
+        }
+        
+        function updateStats() {
+            const pending = allRequests.filter(r => r.status === 'pending').length;
+            const approved = allRequests.filter(r => r.status === 'approved').length;
+            const denied = allRequests.filter(r => r.status === 'denied').length;
+            
+            const pendingCount = document.getElementById('pendingCount');
+            const approvedCount = document.getElementById('approvedCount');
+            const deniedCount = document.getElementById('deniedCount');
+            const totalCount = document.getElementById('totalCount');
+            
+            if (pendingCount) pendingCount.textContent = pending;
+            if (approvedCount) approvedCount.textContent = approved;
+            if (deniedCount) deniedCount.textContent = denied;
+            if (totalCount) totalCount.textContent = allRequests.length;
+        }
+        
+        function displayRequests(requests) {
+            const container = document.getElementById('requestsTableContainer');
+            if (!container) return;
+            
+            if (requests.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <h3>No requests yet</h3>
+                        <p>There are no service requests to display.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ref #</th>
+                                <th>Name</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            requests.forEach(req => {
+                const icon = serviceIcons[req.serviceType] || '📋';
+                const urgencyClass = 'urgency-' + (req.urgency || 'normal');
+                const urgencyText = req.urgency === 'normal' ? 'Normal' : 
+                                   req.urgency === 'urgent' ? 'Urgent' : 'Emergency';
+                const statusClass = 'status-' + (req.status || 'pending');
+                const statusText = req.status === 'pending' ? 'Pending' : 
+                                  req.status === 'approved' ? 'Approved' : 
+                                  req.status === 'denied' ? 'Denied' : 'Completed';
+                
+                html += `
+                    <tr>
+                        <td><span class="ref-number">${req.refNumber || 'N/A'}</span></td>
+                        <td><strong>${req.fullName || 'N/A'}</strong></td>
+                        <td>${icon} ${(req.serviceName || 'Unknown').replace(/^[^ ]+ /, '')}</td>
+                        <td>${req.date || 'N/A'}</td>
+                        <td><span class="urgency-badge ${urgencyClass}">${urgencyText}</span></td>
+                        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn-view" onclick="viewDetails('${req.refNumber}')">View</button>
+                                ${req.status === 'pending' ? `
+                                    <button class="btn-approve" onclick="approveRequest('${req.refNumber}')">Approve</button>
+                                    <button class="btn-deny" onclick="denyRequest('${req.refNumber}')">Deny</button>
+                                ` : ''}
+                                <button class="btn-delete" onclick="deleteRequest('${req.refNumber}')">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+        
+        function filterRequests(status) {
+            document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
+            if (event && event.target) event.target.classList.add('active');
+            
+            if (status === 'all') {
+                displayRequests(allRequests);
+            } else {
+                const filtered = allRequests.filter(r => r.status === status);
+                displayRequests(filtered);
+            }
+        }
+        
+        function searchRequests() {
+            const searchInput = document.getElementById('searchInput');
+            if (!searchInput) return;
+            const query = searchInput.value.toLowerCase();
+            const filtered = allRequests.filter(r => 
+                (r.refNumber || '').toLowerCase().includes(query) ||
+                (r.fullName || '').toLowerCase().includes(query) ||
+                (r.serviceName || '').toLowerCase().includes(query) ||
+                (r.seniorId || '').toLowerCase().includes(query)
+            );
+            displayRequests(filtered);
+        }
+        
+        function approveRequest(refNumber) {
+            let requests = [];
+            try {
+                requests = JSON.parse(localStorage.getItem('requests') || '[]');
+            } catch (e) { return; }
+            
+            const idx = requests.findIndex(r => r.refNumber === refNumber);
+            if (idx !== -1) {
+                requests[idx].status = 'approved';
+                requests[idx].approvedDate = new Date().toLocaleDateString('tl-PH');
+                localStorage.setItem('requests', JSON.stringify(requests));
+                showToast('✅ Request approved!');
+                loadAllRequests();
+            }
+        }
+        
+        function denyRequest(refNumber) {
+            const reason = prompt('Why is this request being denied? (Optional)');
+            let requests = [];
+            try {
+                requests = JSON.parse(localStorage.getItem('requests') || '[]');
+            } catch (e) { return; }
+            
+            const idx = requests.findIndex(r => r.refNumber === refNumber);
+            if (idx !== -1) {
+                requests[idx].status = 'denied';
+                requests[idx].deniedDate = new Date().toLocaleDateString('tl-PH');
+                if (reason) requests[idx].denyReason = reason;
+                localStorage.setItem('requests', JSON.stringify(requests));
+                showToast('❌ Request denied!');
+                loadAllRequests();
+            }
+        }
+        
+        function deleteRequest(refNumber) {
+            if (!confirm('Are you sure you want to delete this request? This cannot be undone.')) return;
+            
+            let requests = [];
+            try {
+                requests = JSON.parse(localStorage.getItem('requests') || '[]');
+            } catch (e) { return; }
+            
+            const filtered = requests.filter(r => r.refNumber !== refNumber);
+            localStorage.setItem('requests', JSON.stringify(filtered));
+            showToast('🗑️ Request deleted!');
+            loadAllRequests();
+        }
+        
+        function deleteAllRequests() {
+            if (!confirm('Are you sure you want to delete ALL requests? This cannot be undone!')) return;
+            if (!confirm('Really sure? All data will be lost forever!')) return;
+            
+            localStorage.removeItem('requests');
+            showToast('🗑️ All requests deleted!');
+            loadAllRequests();
+        }
+        
+        function viewDetails(refNumber) {
+            const request = allRequests.find(r => r.refNumber === refNumber);
+            if (!request) return;
+            
+            const statusClass = 'status-' + (request.status || 'pending');
+            const statusText = request.status === 'pending' ? 'Pending' : 
+                              request.status === 'approved' ? 'Approved' : 
+                              request.status === 'denied' ? 'Denied' : 'Completed';
+            
+            const modalBody = document.getElementById('modalBody');
+            if (modalBody) {
+                modalBody.innerHTML = `
+                    <div class="detail-row">
+                        <div class="detail-label">Reference Number:</div>
+                        <div class="detail-value"><strong>${request.refNumber || 'N/A'}</strong></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Full Name:</div>
+                        <div class="detail-value">${request.fullName || 'N/A'}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Senior ID:</div>
+                        <div class="detail-value">${request.seniorId || 'N/A'}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Contact:</div>
+                        <div class="detail-value">${request.contact || 'N/A'}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Address:</div>
+                        <div class="detail-value">${request.address || 'N/A'}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Service Type:</div>
+                        <div class="detail-value">${request.serviceName || 'N/A'}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Date Requested:</div>
+                        <div class="detail-value">${request.date || 'N/A'}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Urgency:</div>
+                        <div class="detail-value">${(request.urgency || 'normal').charAt(0).toUpperCase() + (request.urgency || 'normal').slice(1)}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Status:</div>
+                        <div class="detail-value"><span class="status-badge ${statusClass}">${statusText}</span></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Details:</div>
+                        <div class="detail-value">${request.details || 'No additional details.'}</div>
+                    </div>
+                    ${request.needs && request.needs.length > 0 ? `
+                    <div class="detail-row">
+                        <div class="detail-label">Needs:</div>
+                        <div class="detail-value">${request.needs.join(', ')}</div>
+                    </div>
+                    ` : ''}
+                    ${request.denyReason ? `
+                    <div class="detail-row">
+                        <div class="detail-label">Deny Reason:</div>
+                        <div class="detail-value" style="color: #e74c3c;">${request.denyReason}</div>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="timeline">
+                        <div class="timeline-item ${request.status === 'pending' ? 'pending' : ''}">
+                            <div class="timeline-date">${request.date || 'N/A'}</div>
+                            <div class="timeline-title">Request Submitted</div>
+                            <div>Request received and is being processed.</div>
+                        </div>
+                        ${request.status === 'approved' ? `
+                        <div class="timeline-item">
+                            <div class="timeline-date">${request.approvedDate || 'N/A'}</div>
+                            <div class="timeline-title">Request Approved</div>
+                            <div>The request has been approved by admin.</div>
+                        </div>
+                        ` : ''}
+                        ${request.status === 'denied' ? `
+                        <div class="timeline-item denied">
+                            <div class="timeline-date">${request.deniedDate || 'N/A'}</div>
+                            <div class="timeline-title">Request Denied</div>
+                            <div>The request has been denied${request.denyReason ? ': ' + request.denyReason : '.'}</div>
+                        </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div style="margin-top: 25px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        ${request.status === 'pending' ? `
+                            <button class="btn-approve" onclick="approveRequest('${request.refNumber}'); closeModal();" style="flex: 1; min-width: 120px; padding: 12px;">✅ Approve</button>
+                            <button class="btn-deny" onclick="denyRequest('${request.refNumber}'); closeModal();" style="flex: 1; min-width: 120px; padding: 12px;">❌ Deny</button>
+                        ` : ''}
+                        <button class="btn-delete" onclick="deleteRequest('${request.refNumber}'); closeModal();" style="flex: 1; min-width: 120px; padding: 12px;">🗑️ Delete</button>
+                    </div>
+                `;
+            }
+            
+            const detailModal = document.getElementById('detailModal');
+            if (detailModal) {
+                detailModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeModal() {
+            const detailModal = document.getElementById('detailModal');
+            if (detailModal) {
+                detailModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNav();
+            checkAdminLogin();
+            
+            const detailModal = document.getElementById('detailModal');
+            if (detailModal) {
+                detailModal.addEventListener('click', function(e) {
+                    if (e.target === this) closeModal();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

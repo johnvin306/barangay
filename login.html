@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Login - Barangay Piti piw piw wiw wiw</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            font-size: clamp(16px, 4vw, 18px);
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            margin: 0;
+            padding: clamp(20px, 5vw, 30px);
+            min-height: 100vh;
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 25px;
+            color: #2d5016;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: clamp(16px, 4vw, 18px);
+            min-height: 44px;
+            padding: 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #1b4332;
+            transform: translateX(-5px);
+        }
+
+        .card {
+            background: #eee;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50px;
+            padding: clamp(35px, 7vw, 50px);
+            margin-bottom: 20px;
+            width: 100%;
+            box-shadow: var(--shadow-xl), 0 0 0 1px rgba(0,0,0,0.03);
+            transition: transform 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            box-shadow: 0 8px 30px rgba(26, 95, 63, 0.3);
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-dark);
+            font-size: clamp(24px, 5.5vw, 30px);
+            margin-bottom: 6px;
+            word-wrap: break-word;
+            font-weight: 700;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--text-light);
+            font-size: clamp(16px, 4vw, 18px);
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        .input-group {
+            margin-bottom: clamp(20px, 4vw, 25px);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: clamp(15px, 3.8vw, 16px);
+            color: #2c3e2c;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: clamp(14px, 3.5vw, 16px);
+            font-size: clamp(16px, 4vw, 18px);
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            box-sizing: border-box;
+            min-height: 52px;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            font-family: inherit;
+        }
+
+        select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2340916c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 20px;
+            padding-right: 40px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #40916c;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.1);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: clamp(20px, 4vw, 25px);
+            cursor: pointer;
+            font-size: clamp(14px, 3.5vw, 16px);
+            min-height: 44px;
+            color: #555;
+        }
+
+        .checkbox-label input {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            min-height: 24px;
+            margin: 0;
+            accent-color: #40916c;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: clamp(16px, 4.5vw, 18px);
+            font-size: clamp(18px, 4.5vw, 20px);
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 12px;
+            min-height: 56px;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);
+        }
+
+        .btn-login:hover {
+            box-shadow: 0 6px 20px rgba(45, 106, 79, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-register:hover {
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-forgot {
+            background: linear-gradient(135deg, #f4a261 0%, #e76f51 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(231, 111, 81, 0.3);
+        }
+
+        .btn-forgot:hover {
+            box-shadow: 0 6px 20px rgba(231, 111, 81, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .links {
+            text-align: center;
+            margin-top: clamp(20px, 4vw, 25px);
+        }
+
+        .links a {
+            color: #40916c;
+            text-decoration: none;
+            font-size: clamp(15px, 3.8vw, 16px);
+            display: block;
+            margin: 14px 0;
+            font-weight: 600;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .links a:hover {
+            color: #2d6a4f;
+            background: rgba(64, 145, 108, 0.1);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: clamp(16px, 3.5vw, 20px);
+            margin-bottom: clamp(20px, 4vw, 25px);
+            border-radius: var(--radius-lg);
+            font-size: clamp(14px, 3.5vw, 15px);
+            color: #1e40af;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .info-box::before {
+            content: 'ℹ️';
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            padding: clamp(16px, 3.5vw, 20px);
+            margin-bottom: clamp(20px, 4vw, 25px);
+            border-radius: var(--radius-lg);
+            font-size: clamp(14px, 3.5vw, 15px);
+            color: #166534;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .success-box::before {
+            content: '✅';
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+
+        .code-box {
+            background: linear-gradient(135deg, #1b4332 0%, #2d5016 100%);
+            color: white;
+            padding: clamp(20px, 4vw, 25px);
+            text-align: center;
+            font-size: clamp(32px, 7vw, 36px);
+            font-weight: 700;
+            letter-spacing: clamp(6px, 2vw, 10px);
+            border-radius: 12px;
+            margin: 20px 0;
+            word-break: break-all;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-family: 'Courier New', monospace;
+        }
+
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: clamp(14px, 3.5vw, 15px);
+            margin-top: clamp(25px, 5vw, 35px);
+            padding: 20px 0;
+        }
+
+        hr {
+            margin: clamp(20px, 4vw, 25px) 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ddd, transparent);
+        }
+
+        .account-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            width: 100%;
+        }
+
+        .account-item:hover {
+            border-color: #40916c;
+            background: #e8f5e9;
+            transform: translateX(5px);
+        }
+
+        .account-item .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #40916c, #2d6a4f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .account-item .info {
+            flex: 1;
+        }
+
+        .account-item .info .name {
+            font-weight: 700;
+            color: #1b4332;
+            font-size: 16px;
+        }
+
+        .account-item .info .detail {
+            color: #666;
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .account-item .arrow {
+            color: #40916c;
+            font-size: 20px;
+        }
+
+        .no-result {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        .no-result .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                border-radius: 20px;
+                padding: 25px;
+            }
+
+            input, button, select {
+                font-size: 16px;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: slideIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Bumalik sa Home</a>
+
+    <!-- LOGIN BOX -->
+    <div id="loginBox" class="card">
+        <div class="logo-section">
+            <div class="logo-icon">👴👵</div>
+            <h1>Senior Citizen Portal</h1>
+            <h2>Sign in to your account</h2>
+        </div>
+
+        <form onsubmit="return login(event)">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Inyong username" required autocomplete="username">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Inyong password" required autocomplete="current-password">
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox" onclick="togglePass('password')">
+                Ipakita ang Password
+            </label>
+
+            <button type="submit" class="btn-login">🔐 MAG-LOGIN</button>
+        </form>
+
+        <div class="links">
+            <a href="#" onclick="showBox('registerBox')">📝 Wala pang account? Mag-register</a>
+            <a href="#" onclick="showBox('forgotBox')">🔑 Nakalimutan ang Password?</a>
+        </div>
+    </div>
+
+    <!-- REGISTER BOX -->
+    <div id="registerBox" class="card hidden">
+        <div class="logo-section">
+            <div class="logo-icon">✨</div>
+            <h1>Create Account</h1>
+            <h2>Join our senior community</h2>
+        </div>
+
+        <div class="info-box">
+            <strong>Note:</strong> Must be 60 years old or above to register.
+        </div>
+
+        <form onsubmit="return register(event)">
+            <div class="input-group">
+                <label>Username <span style="color: #e76f51;">*</span></label>
+                <input type="text" id="regUser" placeholder="Pumili ng username" required autocomplete="username">
+            </div>
+
+            <div class="input-group">
+                <label>Password <span style="color: #e76f51;">*</span></label>
+                <input type="password" id="regPass" placeholder="Min. 6 characters" required autocomplete="new-password">
+            </div>
+
+            <div class="input-group">
+                <label>Ulitin ang Password <span style="color: #e76f51;">*</span></label>
+                <input type="password" id="regConfirm" placeholder="I-type ulit" required autocomplete="new-password">
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox" onclick="togglePass('regPass');togglePass('regConfirm')">
+                Ipakita ang mga Password
+            </label>
+
+            <hr>
+
+            <div class="input-group">
+                <label>Buong Pangalan <span style="color: #e76f51;">*</span></label>
+                <input type="text" id="regName" placeholder="Halimbawa: Juan Dela Cruz" required autocomplete="name">
+            </div>
+
+            <div class="input-group">
+                <label>Edad (Age) <span style="color: #e76f51;">*</span></label>
+                <input type="number" id="regAge" placeholder="Dapat 60 pataas" min="60" required inputmode="numeric">
+            </div>
+
+            <div class="input-group">
+                <label>Petsa ng Kapanganakan (Birthdate) <span style="color: #e76f51;">*</span></label>
+                <input type="date" id="birthdate" required>
+            </div>
+
+            <div class="input-group">
+                <label>Kasarian (Sex)</label>
+                <select id="sex" required>
+                    <option value="MALE" selected>Male</option>
+                    <option value="FEMALE">Female</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Dugo (Blood Type)</label>
+                <select id="bloodtype" required>
+                    <option value="O+" selected>O+</option>
+                    <option value="A+">A+</option>
+                    <option value="B+">B+</option>
+                    <option value="AB+">AB+</option>
+                    <option value="O-">O-</option>
+                    <option value="A-">A-</option>
+                    <option value="B-">B-</option>
+                    <option value="AB-">AB-</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Nasyonalidad (Nationality)</label>
+                <input type="text" id="nationality" placeholder="Halimbawa: FILIPINO" value="FILIPINO" required>
+            </div>
+
+            <div class="input-group">
+                <label>Tirahan (Address) <span style="color: #e76f51;">*</span></label>
+                <input type="text" id="regAddress" placeholder="Barangay, Bayan, Lalawigan" required autocomplete="street-address">
+            </div>
+
+            <div class="input-group">
+                <label>Senior Citizen ID Number <span style="color: #e76f51;">*</span></label>
+                <input type="text" id="regSeniorId" placeholder="OSCA ID Number" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address <span style="color: #e76f51;">*</span></label>
+                <input type="email" id="regEmail" placeholder="Para sa password recovery" required autocomplete="email">
+            </div>
+
+            <button type="submit" class="btn-register">✨ MAG-REGISTER</button>
+        </form>
+
+        <div class="links">
+            <a href="#" onclick="showBox('loginBox')">← May account na? Mag-login</a>
+        </div>
+    </div>
+
+    <!-- FORGOT PASSWORD - SEARCH ACCOUNT -->
+    <div id="forgotBox" class="card hidden">
+        <div class="logo-section">
+            <div class="logo-icon">🔑</div>
+            <h1>Forgot Password</h1>
+            <h2>Find your account</h2>
+        </div>
+
+        <div class="info-box">
+            Enter your email or username to find your account.
+        </div>
+
+        <form onsubmit="return searchAccount(event)">
+            <div class="input-group">
+                <label>Email o Username</label>
+                <input type="text" id="searchInput" placeholder="Email o username" required autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn-forgot">🔍 HANAPIN ANG ACCOUNT</button>
+        </form>
+
+        <!-- Search Results -->
+        <div id="searchResults" class="hidden" style="margin-top: 20px;">
+            <hr>
+            <h3 style="color: #1b4332; margin-bottom: 15px; text-align: center;">Nakitang Account:</h3>
+            <div id="resultsList"></div>
+        </div>
+
+        <div class="links">
+            <a href="#" onclick="showBox('loginBox')">← Bumalik sa Login</a>
+        </div>
+    </div>
+
+    <!-- VERIFY CODE - STEP 2 -->
+    <div id="verifyBox" class="card hidden">
+       <div class="logo-section">
+            <div class="logo-icon">📧</div>
+            <h1>Verify Code</h1>
+            <h2>Enter the verification code</h2>
+        </div>
+
+        <div class="success-box">
+            ✅ We sent a code to<strong id="verifyEmailDisplay"></strong>!
+        </div>
+
+        <div class="code-box" id="displayCode">000000</div>
+
+        <form onsubmit="return verifyCode(event)">
+            <div class="input-group">
+                <label>Ilagay ang 6-Digit Code</label>
+                <input type="text" id="enteredCode" placeholder="000000" maxlength="6" required inputmode="numeric">
+            </div>
+
+            <button type="submit" class="btn-register">✅ VERIFY</button>
+        </form>
+
+        <div class="links">
+            <a href="#" onclick="showBox('forgotBox')">← Hindi nakatanggap? I-resend</a>
+        </div>
+    </div>
+
+    <!-- RESET PASSWORD - STEP 3 -->
+    <div id="resetBox" class="card hidden">
+
+        <div class="logo-section">
+            <div class="logo-icon">🔄</div>
+            <h1>Bagong Password</h1>
+            <h2>Gumawa ng Bagong Password</h2>
+        </div>
+
+        <div class="success-box">
+            ✅ Verified na! Pwede na kayong gumawa ng bagong password.
+        </div>
+
+        <form onsubmit="return resetPassword(event)">
+            <div class="input-group">
+                <label>Bagong Password</label>
+                <input type="password" id="newPass" placeholder="Min. 6 characters" required autocomplete="new-password">
+            </div>
+
+            <div class="input-group">
+                <label>Ulitin ang Bagong Password</label>
+                <input type="password" id="confirmNewPass" placeholder="I-type ulit" required autocomplete="new-password">
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox" onclick="togglePass('newPass');togglePass('confirmNewPass')">
+                Ipakita ang mga Password
+            </label>
+
+            <button type="submit" class="btn-login">💾 I-SAVE ANG BAGONG PASSWORD</button>
+        </form>
+    </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

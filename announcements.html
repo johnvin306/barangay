@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Mga Balita - Barangay Piti piw piw wiw wiw</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            font-size: clamp(16px, 4vw, 18px);
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4f0 0%, #e8f5e9 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+            color: #2c3e2c;
+        }
+        
+        /* ========== HEADER ========== */
+        .header {
+            background: rgba(27, 67, 50, 0.95);
+            color: white;
+            padding: clamp(30px, 6vw, 50px) clamp(20px, 5vw, 40px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: clamp(12px, 3vw, 14px);
+            font-weight: 500;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: clamp(28px, 6vw, 42px);
+            word-wrap: break-word;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+        
+        .header p {
+            margin: 16px 0 0 0;
+            font-size: clamp(16px, 3.5vw, 19px);
+            opacity: 0.92;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        .header-wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            line-height: 0;
+        }
+        
+        .header-wave svg {
+            display: block;
+            width: 100%;
+            height: 60px;
+        }
+        
+        /* ========== NAVIGATION ========== */
+        .nav-container {
+            position: sticky;
+            top: 0px;
+            z-index: 1000;
+            background: rgba(27, 67, 50, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-radius: 100px;
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: block;
+            background: linear-gradient(145deg, #2d5016, #1b4332);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            font-size: 18px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-toggle::before {
+            content: "☰ ";
+            font-weight: bold;
+        }
+        
+        .menu-toggle.active::before {
+            content: "✕ ";
+        }
+        
+        .menu-toggle:active {
+            transform: scale(0.98);
+        }
+        
+        /* Main Menu */
+        .menu {
+            display: none;
+            flex-direction: column;
+            background: linear-gradient(145deg, #2d5016, #1b4332);
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .menu.active {
+            display: flex;
+            max-height: 500px;
+        }
+        
+        .menu li {
+            width: 100%;
+        }
+        
+        .menu a, .menu span {
+            color: white;
+            text-decoration: none;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 16px;
+            min-height: 48px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .menu a:hover, .menu a:active {
+            background: rgba(255,255,255,0.15);
+            padding-left: 28px;
+        }
+        
+        /* User Display */
+        #userDisplay {
+            display: none;
+            background: rgba(255,255,255,0.1);
+            font-weight: 600;
+        }
+        
+        #userDisplay.visible {
+            display: flex;
+        }
+        
+        /* Desktop Menu */
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+            
+            .menu {
+                display: flex !important;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                flex-wrap: wrap;
+                padding: 8px;
+                gap: 6px;
+                max-height: none;
+                background: transparent;
+            }
+            
+            .menu li {
+                width: auto;
+            }
+            
+            .menu a, .menu span {
+                border-radius: 25px;
+                border-bottom: none;
+                padding: 10px 18px;
+                background: rgba(255,255,255,0.1);
+            }
+            
+            .menu a:hover {
+                background: rgba(255,255,255,0.2);
+                transform: translateY(-2px);
+                padding-left: 18px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+            
+            #userDisplay {
+                border-radius: 20px;
+                border: 1px solid rgba(255,255,255,0.2);
+                order: 99;
+            }
+            
+            #userDisplay.visible {
+                display: inline-flex;
+            }
+        }
+        
+        .main {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: clamp(15px, 4vw, 25px);
+        }
+        
+        .page-title {
+            text-align: center;
+            color: #1b4332;
+            font-size: clamp(30px, 7vw, 36px);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        /* News Card - Modern design */
+        .news-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 24px;
+            padding: clamp(25px, 5vw, 30px);
+            margin-bottom: 25px;
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.08),
+                0 2px 8px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 50px rgba(0,0,0,0.12),
+                0 4px 12px rgba(0,0,0,0.06);
+        }
+        
+        .news-card:active {
+            transform: scale(0.98);
+        }
+        
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .news-title h3 {
+            color: #1b4332;
+            margin: 0 0 12px 0;
+            font-size: clamp(22px, 5.5vw, 26px);
+            font-weight: 700;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #1b4332 0%, #2d5016 100%);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-size: clamp(12px, 3vw, 14px);
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(27, 67, 50, 0.2);
+        }
+        
+        .date-box {
+            text-align: center;
+            min-width: 70px;
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .date-big {
+            font-size: clamp(32px, 7vw, 38px);
+            font-weight: 700;
+            color: #1b4332;
+            line-height: 1;
+        }
+        
+        .date-small {
+            font-size: clamp(13px, 3.3vw, 14px);
+            color: #666;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .news-body {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: clamp(15px, 3.8vw, 17px);
+            line-height: 1.7;
+        }
+        
+        .news-body p {
+            margin: 12px 0;
+        }
+        
+        .btn-read {
+            padding: clamp(14px, 3.5vw, 14px) clamp(25px, 5vw, 30px);
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: clamp(16px, 4vw, 17px);
+            cursor: pointer;
+            min-height: 52px;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-read:hover {
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-read:active {
+            transform: scale(0.98);
+        }
+        
+        @media (min-width: 480px) {
+            .btn-read {
+                width: auto;
+            }
+        }
+        
+        /* Calendar - Modern design */
+        .calendar-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 24px;
+            padding: clamp(25px, 5vw, 30px);
+            margin-top: 30px;
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.08),
+                0 2px 8px rgba(0,0,0,0.04);
+            border-top: 5px solid #1b4332;
+        }
+        
+        .calendar-box h3 {
+            color: #1b4332;
+            text-align: center;
+            margin-top: 0;
+            font-size: clamp(22px, 5.5vw, 26px);
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: clamp(5px, 1.5vw, 8px);
+            text-align: center;
+            margin-top: 20px;
+            min-width: 280px;
+        }
+        
+        .day-header {
+            background: linear-gradient(135deg, #1b4332 0%, #2d5016 100%);
+            color: white;
+            padding: clamp(10px, 2.5vw, 12px);
+            font-weight: 700;
+            font-size: clamp(11px, 2.8vw, 13px);
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        
+        .day {
+            padding: clamp(10px, 2.5vw, 12px);
+            background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+            border-radius: 10px;
+            min-height: clamp(40px, 10vw, 45px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(14px, 3.5vw, 16px);
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .day.event {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 2px solid #ffc107;
+            font-weight: 700;
+            color: #856404;
+            box-shadow: 0 2px 8px rgba(255, 193, 7, 0.2);
+        }
+        
+        .day.today {
+            background: linear-gradient(135deg, #1b4332 0%, #2d5016 100%);
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(27, 67, 50, 0.3);
+        }
+        
+        .calendar-legend {
+            margin-top: 20px;
+            font-size: clamp(14px, 3.5vw, 15px);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .calendar-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .legend-box {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Modal - Modern glass effect */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        
+        .modal-bg.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            max-width: 550px;
+            width: 100%;
+            padding: clamp(30px, 6vw, 35px);
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 
+                0 25px 70px rgba(0,0,0,0.2),
+                0 10px 30px rgba(0,0,0,0.1);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #999;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: #f5f5f5;
+            color: #666;
+        }
+        
+        .modal h2 {
+            color: #1b4332;
+            margin-top: 0;
+            font-size: clamp(24px, 5.5vw, 28px);
+            padding-right: 50px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .modal-body {
+            font-size: clamp(16px, 4vw, 17px);
+            line-height: 1.7;
+            color: #555;
+        }
+        
+        /* ========== FOOTER ========== */
+        .footer {
+            background: linear-gradient(135deg, #1b4332 0%, #2d5016 100%);
+            color: white;
+            text-align: center;
+            padding: clamp(30px, 6vw, 40px) clamp(20px, 4vw, 40px);
+            margin-top: 40px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .footer-header {
+            margin-bottom: 25px;
+        }
+        
+        .footer h2 {
+            margin: 0 0 10px 0;
+            font-size: clamp(20px, 5vw, 26px);
+            font-weight: 700;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+            font-size: clamp(14px, 3.5vw, 16px);
+            opacity: 0.9;
+        }
+        
+        .footer-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+            margin: 25px auto;
+            max-width: 200px;
+        }
+        
+        .footer-menu {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            border-radius: 30px;
+            margin: 20px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 600px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .footer-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: clamp(13px, 3.3vw, 14px);
+            min-height: 40px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .footer-menu a:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .box, .news, .info {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @media (max-width: 480px) {
+            .footer { border-radius: 20px 20px 0 0; }
+            .footer-menu { border-radius: 20px; padding: 10px; }
+            .box { border-radius: 16px; padding: 20px; }
+        }
+        
+        .menu2 {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            text-align: center;
+            border-radius: 30px;
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .menu2 a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: clamp(13px, 3.3vw, 14px);
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .menu2 a:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 480px) {
+            .menu2 {
+                border-radius: 20px;
+                padding: 10px;
+            }
+            
+            .menu2 a {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+            
+            .news-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .date-box {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                padding: 12px 15px;
+            }
+            
+            .date-big {
+                font-size: 28px;
+            }
+            
+            .date-small {
+                font-size: 15px;
+                margin-top: 0;
+            }
+            
+            .news-card, .calendar-box {
+                border-radius: 20px;
+                padding: 20px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .news-card, .calendar-box {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleMenu()" id="menuToggle">Menu</button>
+
+
+    <header class="header">
+        <div class="header-content">
+            <div class="header-badge">
+                <span>🏛️</span> Barangay Senior Citizens Information System
+            </div>
+            <h1>Barangay Piti piw piw wiw wiw</h1>
+            <p>Your gateway to senior citizen services and support</p>
+        </div>
+        <div class="header-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path fill="#f0fdf4" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="nav-container">
+        <button class="menu-toggle" onclick="toggleMenu()" id="menuToggle">Menu</button>
+        <ul class="menu" id="mainMenu">
+            <li><a href="index.html">🏠 HOME</a></li>
+            <li><a href="services.html">📋 MGA SERBISYO</a></li>
+            <li><a href="benefits.html">🎁 BENEPISYO</a></li>
+            <li><a href="announcements.html">📢 BALITA</a></li>
+            <li><a href="status.html" onclick="return checkLogin(event)">📊 STATUS</a></li>
+            <li><a href="request.html" onclick="return checkLogin(event)">📝 REQUEST</a></li>
+            
+            <!-- USER DISPLAY (visible when logged in) -->
+            <li id="userDisplay">
+                <span>👤 <a id="navUserName" href="profile.html"></a></span>
+            </li>
+            
+            <!-- LOGIN BUTTON (visible when NOT logged in) -->
+            <li><a href="login.html" id="btnLogin">🔐 LOGIN</a></li>
+            
+            <!-- LOGOUT BUTTON (visible when logged in) -->
+            <li><a href="#" onclick="logout()" id="btnLogout" style="display:none;">🚪 LOGOUT</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main -->
+    <div class="main">
+        
+        <h1 class="page-title">📢 Mga Balita at Paalala</h1>
+        
+        <!-- News 1 -->
+        <div class="news-card">
+            <div class="news-header">
+                <div class="news-title">
+                    <span class="tag">🏥 KALUSUGAN</span>
+                    <h3>Libreng Medical Check-up</h3>
+                </div>
+                <div class="date-box">
+                    <div class="date-big">18</div>
+                    <div class="date-small">Mayo 2026</div>
+                </div>
+            </div>
+            <div class="news-body">
+                <p>May libreng medical check-up sa Barangay Health Center ngayong Lunes, Mayo 18, 2026. Mula 8:00 AM hanggang 12:00 PM.</p>
+                <p><strong>Mga Serbisyo:</strong> Blood pressure check, blood sugar test, at general consultation. Libre po ang gamot para sa unang 50 seniors!</p>
+            </div>
+            <button class="btn-read" onclick="showNews('Libreng Medical Check-up', 'Libreng medical check-up para sa lahat ng senior citizens ng <strong>Barangay Piti piw piw wiw wiw! 📅 Petsa: Abril 18, 2026 (Biyernes) 🕐 Oras: 8:00 AM - 12:00 PM 📍 Lugar: Barangay Health Center.</strong> <br> <strong>Mga Libre:</strong><br> • Blood pressure monitoring<br> • Blood sugar testing<br> • General consultation<br> • Libre gamot (unang 50 seniors lamang)<br> <strong>Dapat Dalhin:</strong><br> • Senior Citizen ID (OSCA ID)<br> • Empty stomach para sa blood sugar test<br> • Face mask')">BASAHIN LAHAT</button>
+        </div>
+
+        <!-- News 2 -->
+        <div class="news-card">
+            <div class="news-header">
+                <div class="news-title">
+                    <span class="tag">💰 PINANSYAL</span>
+                    <h3>Social Pension Distribution</h3>
+                </div>
+                <div class="date-box">
+                    <div class="date-big">22</div>
+                    <div class="date-small">Mayo 2026</div>
+                </div>
+            </div>
+            <div class="news-body">
+                <p>Mag-start na ang pagbibigay ng social pension para sa mga qualified senior citizens. ₱500 kada buwan para sa mga indigent seniors.</p>
+                <p><strong>Requirements:</strong> Senior ID, Passbook o valid ID, at proof of eligibility.</p>
+            </div>
+            <button class="btn-read" onclick="showNews('Social Pension Distribution', 'Distribution ng Social Pension para sa mga qualified indigent senior citizens.\\n\\n<strong>💰 Halaga:</strong> ₱500 kada buwan\\n<strong>📅 Petsa:</strong> Abril 22-24, 2026\\n<strong>🕐 Oras:</strong> 9:00 AM - 4:00 PM <br><strong>📍Lugar:</strong> Barangay Hall\\n\\n<strong>Requirements:</strong>\\n• Senior Citizen ID (OSCA ID)\\n• Passbook o valid ID\\n• Proof of eligibility\\n\\n<strong>Paalala:</strong>\\n• Magdala ng sariling ballpen\\n• Pumunta ng maaga para maiwasan ang haba ng pila\\n• Sundin ang health protocols (face mask)')">BASAHIN LAHAT</button>
+        </div>
+
+        <!-- News 3 -->
+        <div class="news-card">
+            <div class="news-header">
+                <div class="news-title">
+                    <span class="tag">🎉 AKTIBIDAD</span>
+                    <h3>Zumba para sa mga Seniors</h3>
+                </div>
+                <div class="date-box">
+                    <div class="date-big">5</div>
+                    <div class="date-small">Mayo 2026</div>
+                </div>
+            </div>
+            <div class="news-body">
+                <p>Libreng Zumba session para sa mga senior citizens tuwing Martes at Huwebes, 6:00 AM sa Barangay Plaza!</p>
+                <p>Sumali para manatiling active at healthy. Makakakilala rin kayo ng bagong kaibigan!</p>
+            </div>
+            <button class="btn-read" onclick="showNews('Zumba para sa mga Seniors', '<strong>Libreng Zumba para sa mga Senior Citizens ng Barangay Piti piw piw wiw wiw!</strong>\\n\\n<strong>📅 Schedule:</strong> Tuwing Martes at Huwebes\\n<strong>🕐 Oras:</strong> 6:00 AM - 7:00 AM\\n<strong>📍 Lugar:</strong> Barangay Plaza\\n<strong>💰 Presyo:</strong> LIBRE!\\n\\n<strong>Benepisyo:</strong>\\n• Mas malusog na puso\\n• Better balance at coordination\\n• Social interaction\\n• Masaya at energizing\\n\\n<strong>Dapat Dalhin:</strong>\\n• Water bottle\\n• Tuwalya\\n• Comfortable clothes at rubber shoes\\n• Enthusiasm!\\n\\n<strong>Paalala:</strong> Hindi kailangang marunong sumayaw! Ang importante ay mag-enjoy at mag-exercise. May instructor na magtuturo sa inyo.')">BASAHIN LAHAT</button>
+        </div>
+
+        <!-- Calendar -->
+        <div class="calendar-box">
+            <h3>📅 Calendar ng mga Aktibidad (Mayo 2026)</h3>
+            
+            <div class="calendar-grid">
+                <div class="day-header">Linggo</div>
+                <div class="day-header">Lunes</div>
+                <div class="day-header">Martes</div>
+                <div class="day-header">Miyerkules</div>
+                <div class="day-header">Huwebes</div>
+                <div class="day-header">Biyernes</div>
+                <div class="day-header">Sabado</div>
+                
+                <!-- spcaing -->
+                <div class="day"></div>
+                <div class="day"></div>
+                <div class="day"></div>
+                <div class="day"></div>
+                <div class="day"></div>
+
+                <div class="day">1</div>
+                <div class="day">2</div>
+                <div class="day">3</div>
+                <div class="day">4</div>
+                <div class="day today">5</div>
+                <div class="day">6</div>
+                <div class="day">7</div>
+                <div class="day">8</div>
+                <div class="day">9</div>
+                <div class="day event">10</div>
+                <div class="day">11</div>
+                <div class="day">12</div>
+                <div class="day">13</div>
+                <div class="day">14</div>
+                <div class="day">15</div>
+                <div class="day">16</div>
+                <div class="day">17</div>
+                <div class="day event">18</div>
+                <div class="day">19</div>
+                <div class="day">20</div>
+                <div class="day">21</div>
+                <div class="day event">22</div>
+                <div class="day">23</div>
+                <div class="day">24</div>
+                <div class="day">25</div>
+                <div class="day">26</div>
+                <div class="day">27</div>
+                <div class="day">28</div>
+                <div class="day">29</div>
+                <div class="day">30</div>
+                <div class="day">31</div>
+            </div>
+            
+            <div class="calendar-legend">
+                <span>
+                    <span class="legend-box" style="background: #fff3cd; border: 2px solid #ffc107;"></span>
+                    May Event
+                </span>
+                <span>
+                    <span class="legend-box" style="background: linear-gradient(135deg, #1b4332 0%, #2d5016 100%);"></span>
+                    Ngayon
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-bg" id="newsModal">
+        <div class="modal">
+            <span class="modal-close" onclick="closeNewsModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-header">
+            <h2>👴👵 BARANGAY PITI PIW PIW WIW WIW</h2>
+            <p>Senior Citizens Information System</p>
+            <p>Barangay Captain: Aguilar, Rayver D.C.</p>
+        </div>
+        
+        <hr>
+        
+        <div class="footer-menu">
+            <a href="index.html">🏠 HOME</a>
+            <a href="services.html">📋 MGA SERBISYO</a>
+            <a href="benefits.html">🎁 BENEPISYO</a>
+            <a href="announcements.html">📢 BALITA</a>
+            <a href="status.html">📊 STATUS</a>
+            <a href="request.html">📝 REQUEST</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
